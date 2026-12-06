@@ -2,13 +2,13 @@
 
 Workflow skills that teach AI agents how to work, not what to know.
 
-## Agent skills and what they do  
+## What's an agent skill?
 
-### `efficient-tool-builder`  
+An agent skill is a folder of instructions, with a `SKILL.md` file at its center, that an AI agent loads when a task calls for it. Skills can also include reference files or scripts. They let you teach an agent a repeatable way of working once, instead of explaining it in every conversation. [Learn more about agent skills](https://agentskills.io).  
 
-Keeps AI-assisted building cheap. It cuts rework, repeated full-project passes, and long conversation histories. It settles requirements in one round, builds every feature before any review, and sets the depth of verification up front, from a lint and one run against real data up to reinjecting known bugs to prove the tests catch them.
+## What skills are in here?
 
-Use it when you want an AI agent to build or extend a script, CLI tool, scheduled job, or small repo with you.
+See the summary of skills and what they do in the skills_summary.md  
 
 ## How to install (ie, use) a skill
 
