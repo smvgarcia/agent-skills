@@ -1,0 +1,58 @@
+# Builds a .skill file (a ZIP of the skill folder) for every skill in this
+# repo and attaches it to the release, so people can download a ready-made
+# file instead of zipping the folder themselves.
+#
+# Runs when a release is published. The files are built from the folders at
+# the release's tag, so the download always matches the committed skill.
+#
+# A skill is any top-level folder containing a SKILL.md file. The build stops
+# with an error if the `name` in a SKILL.md doesn't match its folder name,
+# because skill tools expect the two to match.
+
+name: Attach skill files to release
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write  # needed to upload files to the release
+
+jobs:
+  attach-skills:
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ github.event.release.tag_name }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: ${{ env.TAG }}
+
+      - name: Build a .skill file for each skill folder
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          found=0
+          for skill_md in */SKILL.md; do
+            [ -e "$skill_md" ] || continue
+            dir="${skill_md%/SKILL.md}"
+            # Read `name:` from the frontmatter (between the first two --- lines).
+            name=$(sed -n '2,/^---$/{s/^name:[[:space:]]*//p}' "$skill_md" | head -1 | tr -d "\"'\r")
+            if [ "$name" != "$dir" ]; then
+              echo "::error file=$skill_md::The name in SKILL.md ('$name') doesn't match its folder ('$dir')."
+              exit 1
+            fi
+            # Zip the folder itself (not just its contents), leaving out OS clutter.
+            zip -r -X -q "dist/$dir.skill" "$dir" -x '*.DS_Store' '*/__pycache__/*'
+            echo "Built dist/$dir.skill"
+            found=$((found + 1))
+          done
+          if [ "$found" -eq 0 ]; then
+            echo "::error::No skill folders found. Each skill needs a top-level folder with a SKILL.md file."
+            exit 1
+          fi
+
+      - name: Attach the .skill files to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$TAG" dist/*.skill --clobber
