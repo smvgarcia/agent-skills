@@ -8,7 +8,7 @@ An agent skill is a folder of instructions, with a `SKILL.md` file at its center
 
 ## What skills are in here?
 
-See the summary of skills and what they do in the skills_summary.md  
+See the summary of skills and what they do in the [`skills_summary.md`](skills_summary.md)
 
 ## How to install (ie, use) a skill
 
