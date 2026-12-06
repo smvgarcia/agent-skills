@@ -10,7 +10,7 @@ An agent skill is a folder of instructions, with a `SKILL.md` file at its center
 
 See the summary of skills and what they do in the [`skills_summary.md`](skills_summary.md)
 
-## How to install (ie, use) a skill
+## How to you install (ie, use) a skill?
 
 Each skill is a folder containing a `SKILL.md` file. These skills follow the open [Agent Skills specification](https://agentskills.io), so they can work in any AI tool that supports it.  
 
