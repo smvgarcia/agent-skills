@@ -1,4 +1,4 @@
-# Agent skills in this repop and what they do  
+# Agent skills in this repo and what they do  
 
 <div align="right">
   Updated: Dec 6, 2026
