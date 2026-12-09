@@ -8,15 +8,28 @@ An agent skill is a folder of instructions, with a `SKILL.md` file at its center
 
 ## What skills are in here?
 
-See the summary of skills and what they do in the [`skills_summary.md`](skills_summary.md)
+See the summary of skills and what they do in [`skills_summary.md`](skills_summary.md)
 
-## How do you install (i.e., use) a skill?
+## How do you add a skill to your AI tool?
 
-Each skill is a folder containing a `SKILL.md` file. These skills follow the open [Agent Skills specification](https://agentskills.io), so they can work in any AI tool that supports it.  
+Each skill is a folder containing a `SKILL.md` file. These skills follow the open [Agent Skills specification](https://agentskills.io/specification), so they can work in any AI tool that supports it. How you install one depends on your tool:
 
-To install one, copy the skill's folder, then follow your AI tool's instructions for adding a skill. (Get instructions in the tool's documentation, or ask the agent "How do I install a skill?".)  
+- **Tools that read skills from a folder** (most coding agents): clone this repo, or download it with **Code > Download ZIP**. Then copy the skill's folder (for example, `efficient-tool-builder`, not the whole repo) into your tool's skills folder.
+- **Tools that install skills by upload** (most chat apps): download the skill's `.skill` file from this repo's [Releases](https://github.com/smvgarcia/agent-skills/releases) page and upload it in the tool's skills settings. A `.skill` file is a ZIP of the skill folder. If your tool only accepts `.zip` files, rename it to end in `.zip`.
+
+To find your tool's skills folder or upload option, check its documentation, or ask the agent "How do I install a skill?" After installing, make sure the skill is turned on, if your tool has a setting for that.
 
 Some tools install a skill by uploading a single ZIP file instead of a folder. For those, download the `.skill` file from this repo's [Releases](https://github.com/smvgarcia/agent-skills/releases) page. It's a ZIP of the skill folder, ready to upload.  
+
+**Just want to try a skill once?** You can attach its files to a message and ask the agent to follow them (for example, "Follow the instructions in the attached SKILL.md while you do this."). Attach `SKILL.md` and any files in the skill's `references/` folder. Or, if your agent can open ZIP files, attach the skill's `.skill` file instead, renamed to end in `.zip` if needed. This works even in tools that don't support skills, but only for that conversation, and the agent may not use the skill unless you tell it to. To have a skill available in every conversation, install it as described above.
+
+## How do you try a skill out?
+
+After you install a skill, start a new conversation and ask for something the skill covers. Usually you don't need to name the skill: the agent reads each installed skill's description and loads the one that fits your request. Each skill below has example requests to try.   
+
+If the agent doesn't use the skill, or you want to be sure it does, name the skill in your message ("Use the efficient-tool-builder skill to…"). Some tools also let you invoke a skill directly, often by typing `/` followed by its name.
+
+For example requests to try with each skill, see [`skills_summary.md`](skills_summary.md).
 
 ## License
 
