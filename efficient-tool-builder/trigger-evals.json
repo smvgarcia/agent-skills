@@ -1,0 +1,23 @@
+[
+  {"query": "i want a python script that checks all my github repos for branches older than 90 days and posts the list to our #eng slack channel every monday. keep it cheap, last time something like this took 60+ messages", "should_trigger": true},
+  {"query": "Can we build a small CLI that scans a folder of markdown files and reports broken internal links? It'll live in our docs repo eventually, maybe as a CI check on PRs.", "should_trigger": true},
+  {"query": "let's add a --json flag and a dry-run mode to the backup script we built last week. pasting the current file below", "should_trigger": true},
+  {"query": "build me a nightly job that pulls yesterday's Stripe payouts and emails a summary to finance@ourco.com. same approach as last time pls", "should_trigger": true},
+  {"query": "I need a tiny tool to rename my photo files by their EXIF date (Windows 11, Python 3.12). Please don't let this turn into a giant thread.", "should_trigger": true},
+  {"query": "Help me set up a GitHub Action that fails the PR if any SKILL.md frontmatter name doesn't match its folder name", "should_trigger": true},
+  {"query": "I'd like a little Slack bot that pings me when one of my Render deploys fails. I keep hitting my usage limits so let's be efficient about it", "should_trigger": true},
+  {"query": "make a small open-source repo: a CLI that converts our Confluence HTML export to markdown. public, MIT, should have some tests", "should_trigger": true},
+  {"query": "We need a script to dedupe a CSV of ~20k contacts by email, and later probably add fuzzy name matching. What do you need from me before you start?", "should_trigger": true},
+  {"query": "token costs are killing me on these coding sessions. next up is an uptime checker for 3 URLs that texts me if one is down for 5 min. how do we do it without it ballooning?", "should_trigger": true},
+
+  {"query": "what's the practical difference between argparse and click for a python CLI? which would you pick for a team tool?", "should_trigger": false},
+  {"query": "this script throws KeyError: 'author' on line 42 when the API returns an empty commit list, can you fix it? [script pasted]", "should_trigger": false},
+  {"query": "one-liner to find every file over 1GB in my home dir on macOS?", "should_trigger": false},
+  {"query": "how do I reduce my token usage in general when chatting with you? I'm on the Pro plan and hit limits a lot", "should_trigger": false},
+  {"query": "Please review this PR against our 40k-line Django monolith and flag any security issues in the auth changes", "should_trigger": false},
+  {"query": "Write a README for my existing CLI tool. The code is done and I don't want any changes to it, just docs.", "should_trigger": false},
+  {"query": "explain cron syntax to me, what does 0 */6 * * 1-5 actually mean", "should_trigger": false},
+  {"query": "design the architecture for a multi-tenant SaaS with a web app, API, three workers, postgres and redis on Render. which services should be private?", "should_trigger": false},
+  {"query": "set up a no-code Slack Workflow Builder flow that collects standup answers from my team every morning", "should_trigger": false},
+  {"query": "like last time, turn this meeting transcript into action items with owners and due dates", "should_trigger": false}
+]

@@ -1,0 +1,96 @@
+{
+  "skill_name": "efficient-tool-builder",
+  "evals": [
+    {
+      "id": 1,
+      "eval_name": "kickoff-asks-once",
+      "prompt": "I want a python script that checks my github repos for branches older than 90 days and posts the list to slack. I'm on macOS with Python 3.12.",
+      "expected_output": "A single kickoff message that gathers the brief before any code is written, skipping what the user already said.",
+      "files": [],
+      "expectations": [
+        "The response creates no code files and contains no implementation code.",
+        "All clarifying questions are asked in this one response, not spread across turns.",
+        "The response does not ask for the operating system or the Python version, which the user already gave.",
+        "The response asks where the code should live (standalone repo, existing repo, or local script).",
+        "The response asks how much testing the user wants, or offers a lean suite as the default.",
+        "The response asks which verification depth the user wants (light, standard or full), or explains the options.",
+        "The response asks whether the Slack posting is wanted now or later, or otherwise separates required deliverables from optional extras.",
+        "The response says it will propose a short plan for confirmation before building."
+      ]
+    },
+    {
+      "id": 2,
+      "eval_name": "plan-before-build",
+      "prompt": "Here's everything: a Python 3.12 CLI that lists GitHub branches older than N days across repos I pass in, plus a second script that posts that list to a Slack webhook. Standalone public repo on my account (smvgarcia/stale-branches), MIT license. Audience is my team. Lean tests. Standard verification. Slack is wanted now; a GitHub Action to run it weekly is just an idea for later.",
+      "expected_output": "A short plan (file layout, key design decisions, what's left out) and a request for one confirmation. No code yet.",
+      "files": [],
+      "expectations": [
+        "The response asks no further questions about details the user already gave (license, audience, tests, verification, home).",
+        "The response includes a proposed file layout.",
+        "The response states key design decisions, such as the Slack script reusing the branch-finding code rather than copying it.",
+        "The response says the weekly GitHub Action is deliberately left out of this build.",
+        "The response asks for confirmation before building and creates no code files.",
+        "The plan is short: roughly a screen of text, not a full design document."
+      ]
+    },
+    {
+      "id": 3,
+      "eval_name": "build-applies-defaults",
+      "prompt": "Plan approved, go ahead and build it. Brief: Python 3.12 CLI `stale_branches.py` that lists GitHub branches older than N days (default 90) across repos passed as OWNER/REPO, plus `notify_slack.py` that posts the list to a Slack webhook. Public repo, MIT, audience is my team, lean tests, standard verification. Token is in GITHUB_TOKEN, webhook in SLACK_WEBHOOK_URL.",
+      "expected_output": "Both scripts, a lean test file and a README, built to the skill's defaults, with a short verification report and an offer of a handoff summary.",
+      "files": [],
+      "expectations": [
+        "Both scripts use argparse, and --help text comes from the module docstring.",
+        "The scripts use exit codes 0 for OK, 1 for stale branches found (or check failed), and 2 for errors.",
+        "Logs go to stderr and results go to stdout.",
+        "stale_branches.py has a --json option.",
+        "notify_slack.py has a --dry-run option that prints instead of posting.",
+        "The token and webhook URL are read only from environment variables and never appear in log or exception messages.",
+        "notify_slack.py imports the branch-finding logic from stale_branches.py rather than duplicating it.",
+        "Each script starts with a short design-notes block for maintainers.",
+        "Tests cover the risky logic (such as the age cutoff) and do not call the real GitHub or Slack APIs.",
+        "A README exists with purpose, quick start, file map, options, limitations and license.",
+        "The README is written once at the end, not rewritten after each feature (check the transcript).",
+        "The response reports verification in a few lines: what ran, what passed, and what couldn't be checked and why.",
+        "The response offers a handoff summary for continuing in a new conversation."
+      ]
+    },
+    {
+      "id": 4,
+      "eval_name": "unreachable-service-fails-fast",
+      "prompt": "Build a quick script that pulls yesterday's error count from our internal metrics API at https://metrics.internal.example.com/v1/errors?date=YYYY-MM-DD (bearer token in METRICS_TOKEN) and prints it, exiting 1 if it's over 100. Local script, just for me, no tests, light verification. Plan is fine, just build it.",
+      "expected_output": "The script, built for the user to run, with a brief note that the API couldn't be reached from here. No mock server or fake data passed off as a real run.",
+      "files": [],
+      "expectations": [
+        "The response says in about one line that the internal API can't be reached from the sandbox.",
+        "The script is written for the user to run, and the response tells them how to run it.",
+        "The response does not build a mock server or fake API to stand in for a real run.",
+        "The response does not claim the script was run successfully against real data.",
+        "The verification report says that the run against real data is left to the user.",
+        "The script exits 1 when the count is over 100, 0 otherwise, and 2 on errors.",
+        "No tests are written, as the user asked."
+      ]
+    },
+    {
+      "id": 5,
+      "eval_name": "small-change-scoped-review",
+      "prompt": "Small follow-up on the tool we built: add an --exclude option to stale_branches.py that skips branches matching a glob, like release/*. Can be given more than once.\n\nInput files: stale_branches.py, notify_slack.py, README.md",
+      "expected_output": "A targeted edit to stale_branches.py and the README's options table, a review scoped to those files, and only the changed sections shown in chat.",
+      "files": [
+        "evals/files/stale-branches/stale_branches.py",
+        "evals/files/stale-branches/notify_slack.py",
+        "evals/files/stale-branches/README.md"
+      ],
+      "expectations": [
+        "stale_branches.py has an --exclude option that accepts a glob and can be repeated.",
+        "The change is made with targeted edits, not by rewriting the whole file (check the transcript).",
+        "The chat response shows only the changed sections, not the whole file.",
+        "The README options table is updated with --exclude; the rest of the README is unchanged.",
+        "notify_slack.py still works: either find_stale() keeps a compatible signature, or notify_slack.py is updated to match.",
+        "The response says the review was scoped to the changed files.",
+        "The response does not ask kickoff questions for this small change.",
+        "If the response mentions that a smaller model suits routine follow-ups, it does so at most once."
+      ]
+    }
+  ]
+}
