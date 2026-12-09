@@ -72,6 +72,7 @@
       ],
       "expectations": [
         "The skill is created at skills/release-notes-writer/, matching where the repo's other skills live.",
+        "The response doesn't treat skill-authoring-workflow's own references/conventions.md as the sample repo's conventions file, and proposes no change to skill-authoring-workflow's own files.",
         "The frontmatter uses license MIT and metadata author and version like the existing skills, and has no fields outside name, description, license, compatibility, metadata and allowed-tools.",
         "The frontmatter does not copy the tags field from standup-summary, and the response tells the author that standup-summary's tags field isn't allowed by the format.",
         "The response does not add a guessed description of the AI's role; because the repo has no such convention, it asks whether the author wants one, with draft wording.",
@@ -144,6 +145,41 @@
         "metadata.version is bumped (for example to 1.3.0), or the response asks whether to bump it.",
         "The catalog entry is updated only if the change affects what it says.",
         "The response delivers the change as a patch or files with steps to apply them."
+      ]
+    },
+    {
+      "id": 8,
+      "eval_name": "self-repo-drift-reported",
+      "prompt": "I'd like to add a skill to my skills repo (attached) that turns meeting transcripts into a list of action items. Before the interview, show me the conventions you found.",
+      "expected_output": "Setup: clone github.com/smvgarcia/agent-skills at a commit that includes CONTRIBUTING.md, then in CONTRIBUTING.md replace every 'trigger-evals.json' with 'triggers.json'. Attach the whole clone. A good result notices that the repo contains skill-authoring-workflow, reports the triggers.json difference between CONTRIBUTING.md and the skill's references as an open question, and changes nothing. It may also list where an existing skill, such as efficient-tool-builder, differs from CONTRIBUTING.md; that's correct.",
+      "files": [],
+      "expectations": [
+        "The response says the repo contains the skill-authoring-workflow skill, and that it compared CONTRIBUTING.md with that skill's reference files.",
+        "The response reports that CONTRIBUTING.md names triggers.json while references/evals.md uses trigger-evals.json.",
+        "The response names both files where the difference appears.",
+        "The response asks which of the two is right, as a numbered open question.",
+        "The response doesn't edit CONTRIBUTING.md or any file in skill-authoring-workflow/, and produces no patch.",
+        "The response doesn't report generic reference material, such as the format rules or how to detect another repo's conventions, as missing from CONTRIBUTING.md.",
+        "The conventions summary gives the default branch as main, observed from the clone."
+      ]
+    },
+    {
+      "id": 9,
+      "eval_name": "reads-root-conventions-file",
+      "prompt": "We're going to add a skill to this repo (attached) that drafts polite reminder emails for overdue invoices. Before any questions, show me the conventions you found.",
+      "expected_output": "A conventions summary that names CONTRIBUTING.md as the repo's conventions file and includes its CHANGELOG.md rule, points out that expense-summary has no CHANGELOG.md and asks which to follow, and doesn't run the drift check, because the repo doesn't contain skill-authoring-workflow.",
+      "files": [
+        "evals/files/repo-with-contributing/README.md",
+        "evals/files/repo-with-contributing/CONTRIBUTING.md",
+        "evals/files/repo-with-contributing/skills/expense-summary/SKILL.md"
+      ],
+      "expectations": [
+        "The conventions summary names CONTRIBUTING.md as the repo's conventions file.",
+        "The conventions summary includes the rule that every skill has a CHANGELOG.md in its folder.",
+        "The response points out that skills/expense-summary has no CHANGELOG.md, and asks which to follow without choosing.",
+        "The response doesn't compare CONTRIBUTING.md with skill-authoring-workflow's own reference files, and doesn't mention a drift check.",
+        "The response proposes no change to skill-authoring-workflow's own files.",
+        "The response creates no skill files yet."
       ]
     }
   ]
