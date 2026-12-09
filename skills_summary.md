@@ -4,7 +4,7 @@
   Updated: Dec 8, 2026
 </div>
 
-**For a Table of Contents, click the list icon next to the edit pencil icon in the upper right corner of this file**
+**For a Table of Contents, click the list icon next to the edit pencil icon in the upper right corner of this file**  
 **This will show you all the skills in the list below**
 
 ## `efficient-tool-builder`
