@@ -6,7 +6,7 @@ compatibility: Works best in agents that can create and edit files and run code.
 metadata:
   author: smvgarcia
   ai-assistance: Drafted with Claude; designed, directed and edited by smvgarcia
-  version: "0.1.0"
+  version: "0.2.0"
   category: development
 ---
 
@@ -18,7 +18,12 @@ Long builds get expensive in three ways: rework from decisions that change midwa
 
 ## 1. Kickoff: agree the brief in one round
 
-Before writing any code, settle the decisions that are expensive to change later. Ask them in **one** message. Use a tappable-options tool if one is available. Skip anything the user has already answered.
+Before writing any code, settle the decisions that are expensive to change later. Ask them in **one** message. Skip anything the user has already answered.
+
+**How to ask:**
+- **Number the questions and write every one out in the message text.** If a tappable-options tool is available, use it only for the simple multiple-choice questions, and still list them in the text. A typed reply can make the buttons disappear, but the written list stays.
+- **Ask open questions in words only,** not as buttons.
+- **Suggest a default** for any question that has a sensible one, so the user can answer "defaults are fine".
 
 1. **What it does:** inputs, outputs, and one example of the expected result.
 2. **Home:**
@@ -34,6 +39,11 @@ Before writing any code, settle the decisions that are expensive to change later
 6. **Tests:** none, a lean suite covering only the risky logic (the recommended default), or thorough.
 7. **Verification depth** (see section 3): light, standard or full.
 8. **License,** if the code will be public. Suggest Apache-2.0 or MIT.
+
+**Until every question is answered:**
+- **A follow-up question is not an answer.** If the user asks about one question (what something means, why it matters), answer that, then show every question that's still open, by number.
+- **Never decide silently.** Proceed only once each question is answered, or the user says something like "use your defaults". Even then, list the defaults you're using in one line each, so the user can correct one.
+- **Carry open questions forward.** End every reply with the still-open questions, by number, until each is answered or explicitly left to you.
 
 Then reply with a **short plan**: the file layout, key design decisions, and anything deliberately left out. Get one confirmation before building. Changing the plan is cheap; changing built code isn't.
 

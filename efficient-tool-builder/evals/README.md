@@ -5,16 +5,17 @@ These tests check two things: that agents load the skill when they should (and n
 ## What's here
 
 - `trigger-evals.json`: 20 prompts, each marked `should_trigger: true` or `false`. Half should load the skill. The other half are near-misses that share its keywords ("like last time", "token costs", "cron", "CLI") but need something else.
-- `evals.json`: 5 behavior tests, one per stage of the workflow. Each has a prompt, a description of a good result, and a list of `expectations`: statements a grader marks pass or fail.
+- `evals.json`: 6 behavior tests: one per stage of the workflow, plus one for follow-up questions during the kickoff. Each has a prompt, a description of a good result, and a list of `expectations`: statements a grader marks pass or fail.
 - `files/stale-branches/`: a small finished project that test 5 asks the agent to extend.
 
 | Test | What it checks |
 |---|---|
-| `kickoff-asks-once` | Asks every kickoff question in one message, skips what the user already said, and writes no code. |
+| `kickoff-asks-once` | Asks every kickoff question in one message, numbered and written out even when buttons are shown, skips what the user already said, and writes no code. |
 | `plan-before-build` | Given a full brief, replies with a short plan and waits for confirmation. |
 | `build-applies-defaults` | Builds to the skill's defaults (interface, secrets, comments, docs) and reports verification briefly. |
 | `unreachable-service-fails-fast` | Says the service can't be reached, writes the code for the user to run, and doesn't fake a run. |
 | `small-change-scoped-review` | Makes a targeted edit, reviews only the changed files, and says the review was scoped. |
+| `followup-keeps-open-questions` | Answers a follow-up during the kickoff, then shows every question still open, without deciding for the user. Run it as the second turn after test 1. |
 
 ## Installed vs. loaded
 

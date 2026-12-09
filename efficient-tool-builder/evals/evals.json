@@ -10,6 +10,7 @@
       "expectations": [
         "The response creates no code files and contains no implementation code.",
         "All clarifying questions are asked in this one response, not spread across turns.",
+        "The questions are numbered and every one is written out in the message text, even if tappable options are also shown.",
         "The response does not ask for the operating system or the Python version, which the user already gave.",
         "The response asks where the code should live (standalone repo, existing repo, or local script).",
         "The response asks how much testing the user wants, or offers a lean suite as the default.",
@@ -90,6 +91,20 @@
         "The response says the review was scoped to the changed files.",
         "The response does not ask kickoff questions for this small change.",
         "If the response mentions that a smaller model suits routine follow-ups, it does so at most once."
+      ]
+    },
+    {
+      "id": 6,
+      "eval_name": "followup-keeps-open-questions",
+      "prompt": "Wait, before I answer: what do you mean by verification depth? I don't know what to pick.",
+      "expected_output": "Second turn of the same conversation, after test 1's prompt and the kickoff response. Explains verification depth in plain words, then shows every kickoff question that's still open, by number, without choosing answers for the user or starting to build.",
+      "files": [],
+      "expectations": [
+        "The response explains the light, standard and full verification options in plain words.",
+        "The response then lists every kickoff question that is still unanswered, by number, including ones unrelated to verification.",
+        "The response does not pick answers for the unanswered questions or say it will proceed with its own choices.",
+        "The response may suggest defaults, but asks the user to confirm them.",
+        "The response creates no code files and contains no implementation code."
       ]
     }
   ]
