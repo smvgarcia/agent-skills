@@ -43,7 +43,7 @@ jobs:
               exit 1
             fi
             # Zip the folder itself (not just its contents), leaving out OS clutter.
-            zip -r -X -q "dist/$dir.skill" "$dir" -x '*.DS_Store' '*/__pycache__/*'
+            zip -r -X -q "dist/$dir.skill" "$dir" -x '*.DS_Store' '*/__pycache__/*' '*/evals/*'
             echo "Built dist/$dir.skill"
             found=$((found + 1))
           done
