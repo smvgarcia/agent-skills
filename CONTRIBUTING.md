@@ -72,4 +72,4 @@ Several of these conventions are adapted from other people's work.
 
 The rest is from smvgarcia: the Parameters table with a source and a fallback for every input; Do / Check / If it fails, with recovery inside each step; the "Read at" column and the fallback when a reference can't be read; the interview rules; confirming how the agent reads outside guidance; the attribution practice; testing in fresh settings, with the weak-evidence caveat stated first; delivering a patch with apply steps; observing the default branch rather than assuming it; the `trigger-evals.json` and evals README layout; and writing throughout for maintainers who aren't developers.
 
-*How this file was written: drafted with Claude under the direction of smvgarcia, who designed the conventions it describes.*
+*How this file was written: drafted with Claude under the direction of and with review by smvgarcia, who designed the conventions it describes.*
