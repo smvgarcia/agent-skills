@@ -10,6 +10,7 @@ Read this at step 2. A new skill should look like it belongs in its repo, and mu
 4. Agent-specific limits
 5. When the repo's conventions and the format disagree
 6. Conventions summary template
+7. When the target repo contains this skill
 
 ## 1. Detecting the target repo's conventions
 
@@ -17,6 +18,7 @@ Clone or open the repo, then check each item. Record what you **observed**; writ
 
 | Item | How to find it |
 |---|---|
+| Conventions file | A file at the repo root that states the repo's conventions: `CONTRIBUTING.md`, `CONVENTIONS.md`, or a "Contributing" section in the README. Only the root counts: a `references/conventions.md` inside a skill, including this one, is that skill's instructions, not the repo's conventions. Read it in full. It says what the author intends, so record what it says. Where the existing skills do something different, list the difference for the author rather than choosing. |
 | Default branch | `git remote show origin`, or `git symbolic-ref refs/remotes/origin/HEAD` |
 | Where skills live | Top-level folders with a `SKILL.md`, or a `skills/` folder. `find . -name SKILL.md -not -path './.git/*'` |
 | Frontmatter fields used | Read every existing `SKILL.md`. Note which optional fields appear (`license`, `compatibility`, `metadata`, `allowed-tools`) and how the `description` is written (one line, or a folded `>-` block; a "Trigger terms:" line or not). |
@@ -78,7 +80,27 @@ Frontmatter: name, description (<style>), license (<value>), compatibility (<use
 Body sections: <order>
 References: <step-anchored? table? shared files copied?>
 Evals: <folder, files, fields, README?, fixtures?>
+Conventions file: <path | not found>; differences from the skills: <list | none>
 Catalog/summary: <file, entry format, date line?>
 Release: <workflow? includes/excludes>
 Not found: <items>
 ```
+
+## 7. When the target repo contains this skill
+
+The target repo may be the one this skill is kept in, or a fork of it. Then the repo's root conventions file and this skill's references describe the same choices, and they can drift apart when someone edits one and forgets the other. The check below finds that drift and reports it. It never fixes it on its own.
+
+**How to tell.** The target repo has a folder containing a `SKILL.md` whose `name` is `skill-authoring-workflow`. Go by the folder, not the repo's URL, so the check works in forks and under any account.
+
+**What to compare.** Compare the root conventions file with the copy of this skill in the target repo, not the installed copy, which may be older or newer: `references/interview.md`, `references/attribution.md`, `references/evals.md`, `references/delivery.md`, `references/skill-structure.md`, and this file. Compare only the choices the root file states. Generic material in the references, such as how to detect any repo's conventions or the format rules, has no counterpart in the root file, so its absence there isn't a difference.
+
+If the repo has no root conventions file, there's nothing to compare. Say so in the conventions summary and carry on.
+
+**What to do with differences.**
+
+1. List each one: what the root file says, what the reference says, and where (file and section).
+2. Add them to the open questions, and ask which side is right for each.
+3. Change nothing until the author answers. Then change only the side they say is wrong.
+4. If a reference changes, that's a change to this skill: bump its version and update any test that covers the rule, in the same commit. If the root file changes, include it in the commit (`SKILL.md` step 11).
+
+Don't copy the root file's choices into the references wholesale. The references serve authors in other repos too, so a choice that only makes sense in this repo (the name of its catalog file, for example) belongs in the root file only.

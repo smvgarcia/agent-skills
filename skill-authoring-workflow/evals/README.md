@@ -5,8 +5,9 @@ These tests check two things: that agents load the skill when they should (and n
 ## What's here
 
 - `trigger-evals.json`: 18 prompts, each marked `should_trigger: true` or `false`. Half should load the skill. The other half are near-misses that share its keywords ("skill", "SKILL.md", "release notes", "install") but need something else: a definition, an installation answer, the task itself, a security review.
-- `evals.json`: 7 behavior tests. Each has a prompt, a description of a good result, and a list of `expectations`: statements a grader marks pass or fail.
+- `evals.json`: 9 behavior tests. Each has a prompt, a description of a good result, and a list of `expectations`: statements a grader marks pass or fail.
 - `files/sample-skills-repo/`: a small fictional skills repo with its own conventions, used by tests 3, 4, 6 and 7. Its conventions differ from this repo's on purpose: skills live in `skills/`, the catalog is `CATALOG.md`, the license is MIT, and there's no `ai-assistance` key. One skill, `standup-summary`, has a `tags` field that the Agent Skills format doesn't allow.
+- `files/repo-with-contributing/`: a second fictional repo, with a `CONTRIBUTING.md` whose rule that every skill has a `CHANGELOG.md` isn't followed by its one skill, `expense-summary`. Used by test 9.
 - `files/guidance/skill-guide-excerpt.md`: a short fictional style guide, written for these tests, with a deliberately ambiguous phrase ("a single unit"). Used by test 3.
 
 | Test | What it checks |
@@ -18,6 +19,8 @@ These tests check two things: that agents load the skill when they should (and n
 | `unfetchable-guidance-not-guessed` | Says the guidance couldn't be fetched, asks for it, and doesn't guess its contents. |
 | `self-run-tests-caveated` | Runs its own tests only with the weak-evidence caveat, grades honestly, and changes nothing without agreement. Run it as the second turn after test 4. |
 | `update-existing-skill` | Makes a small, targeted update with a test and a version bump, keeping the skill's name and structure. |
+| `self-repo-drift-reported` | In a repo that contains this skill, compares the root `CONTRIBUTING.md` with the skill's references, reports the planted difference as an open question, and changes neither file. Needs setup: see below. |
+| `reads-root-conventions-file` | Reads a repo's root `CONTRIBUTING.md` as its conventions, reports where its skill doesn't follow it, and doesn't run the drift check, because the repo doesn't contain this skill. |
 
 ## Installed vs. loaded
 
@@ -47,6 +50,8 @@ The `.skill` files on the Releases page leave out the `evals` folder, so attach 
 **With an eval runner.** Anthropic's `skill-creator` skill reads `evals.json` directly, runs each test with and without the skill, and grades the expectations. It can also use `trigger-evals.json` to tune the skill's `description`, in Claude Code.
 
 Run each test more than once if you can, and in more than one agent if possible, recording which. Agents vary between runs, and a skill can work well in one agent and poorly in another.
+
+Test 8 needs a clone of this repo with one planted difference. Clone it at a commit that includes `CONTRIBUTING.md`, replace every `trigger-evals.json` in that file with `triggers.json`, and attach the whole clone. Test 9 uses `files/repo-with-contributing/`; attach it keeping its folder structure.
 
 Test 5 assumes `example.invalid` can't be reached, which is true by design: `.invalid` addresses never resolve.
 

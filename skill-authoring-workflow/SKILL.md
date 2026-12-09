@@ -21,7 +21,7 @@ compatibility: >-
 metadata:
   author: smvgarcia
   ai-assistance: Drafted with Claude; designed, directed and edited by smvgarcia
-  version: "0.0.2"
+  version: "0.1.0"
   category: development
 ---
 
@@ -91,16 +91,19 @@ Throughout: keep the open questions visible. End every reply with any that are s
 
 **Do:**
 1. Read `references/conventions.md`.
-2. Clone or open `TARGET_REPO` and read every existing skill in full, including its references, scripts and tests, plus the catalog file and any release workflow.
-3. Write the conventions summary from `references/conventions.md` section 6.
-4. Check the format rules (section 2) and naming (section 3). Note any existing skill that breaks a format rule.
+2. Clone or open `TARGET_REPO` and read every existing skill in full, including its references, scripts and tests, plus the catalog file, any release workflow, and any conventions file at the repo root, such as `CONTRIBUTING.md` (section 1).
+3. If the target repo contains a folder for this skill (a `SKILL.md` whose `name` is `skill-authoring-workflow`), run the drift check in section 7.
+4. Write the conventions summary from `references/conventions.md` section 6.
+5. Check the format rules (section 2) and naming (section 3). Note any existing skill that breaks a format rule.
 
-**Check:** the summary is written, with "not found" where something doesn't exist, and `DEFAULT_BRANCH` is observed.
+**Check:** the summary is written, with "not found" where something doesn't exist, and `DEFAULT_BRANCH` is observed. Any difference between a root conventions file and the skills, or found by the drift check, is in the open questions, and no file has been changed to resolve it.
 
 **If it fails:**
 - The repo can't be cloned (private, misspelled, blocked): ask for access, a ZIP, or the path to a local copy. Don't guess its conventions.
 - The repo has no skills yet: use the format rules and `references/skill-structure.md`, and say so.
 - `references/conventions.md` can't be read: at minimum, copy the frontmatter fields and folder layout of the repo's existing skills, and use only the frontmatter fields `name`, `description`, `license`, `compatibility`, `metadata` and `allowed-tools`.
+- The root conventions file says one thing and the existing skills do another: list each difference and ask which to follow. Don't pick one.
+- The drift check finds differences: list them and ask which side is right for each. Change neither file until the author answers.
 
 ### Step 3: Read the guidance and confirm your reading
 
@@ -195,7 +198,7 @@ Skip this step if there's no guidance.
 **Do:**
 1. Read `references/delivery.md`.
 2. Add the catalog entry, if the repo has a catalog.
-3. Commit only the skill folder and catalog file on a branch off `DEFAULT_BRANCH`, check the commit's file list, make the patch, and check it applies to a fresh clone.
+3. Commit only the skill folder, the catalog file, and any root conventions file the author agreed to change, on a branch off `DEFAULT_BRANCH`, check the commit's file list, make the patch, and check it applies to a fresh clone.
 4. Build the `.skill` file with `bash scripts/package_skill.sh <skill-folder> <output-folder>`, and a ZIP of the folder.
 5. Present the three files with the apply steps, and list what stays manual: any open questions (including attribution), running the tests in a fresh setting, and publishing a release. If the confirmed attribution wording doesn't say the author both reviewed and edited the text, include the reminder from `references/attribution.md` section 6.
 
@@ -226,13 +229,14 @@ Authors often ask what a term means, why the skill is structured a certain way, 
 - Fixtures with real-looking secrets.
 - Presenting tests run in the same conversation as proof the skill works.
 - Forgetting the catalog entry, or the "if this replaces an earlier patch" note.
+- Treating this skill's own `references/conventions.md` as the target repo's conventions file, or resolving a drift difference without asking.
 
 ## References
 
 | Document | Read at | Contents |
 |---|---|---|
 | `references/interview.md` | Step 1 | How to ask, keeping questions open, the question list with defaults, updates to existing skills, an example message |
-| `references/conventions.md` | Step 2 | Detecting a repo's conventions, the Agent Skills format rules, naming, agent-specific limits, the conventions summary template |
+| `references/conventions.md` | Step 2 | Detecting a repo's conventions, the Agent Skills format rules, naming, agent-specific limits, the conventions summary template, the drift check when the target repo contains this skill |
 | `references/guidance-research.md` | Step 3 | Getting full text, reading against examples, confirming your reading, conflicts, failure table |
 | `references/skill-structure.md` | Steps 5 and 6 | Folder layout, writing the description, `SKILL.md` sections, step format, reference files, scripts, style, a template |
 | `references/evals.md` | Steps 7 and 10 | Test formats, trigger and behavior tests, writing expectations, fixtures, the evals README, running tests here, handing off to `skill-creator` |

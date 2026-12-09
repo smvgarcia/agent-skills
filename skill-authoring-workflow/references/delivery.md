@@ -30,7 +30,7 @@ If the repo has a catalog or summary file (step 2), add an entry in the same for
 
 1. Work on a branch off the observed default branch: `git checkout <DEFAULT_BRANCH> && git checkout -b add-<skill-name>`.
 2. Make sure every file ends with exactly one newline, and that there's no trailing whitespace (`git am` warns about both).
-3. Run `git status` and stage only the skill folder and the catalog file (`git add <skill-name> <catalog-file>`), not `git add -A`: downloads, caches and test output left in the repo folder would otherwise end up in the patch. Then commit with a clear message: `Add <skill-name> skill`, and check the file list with `git show --stat HEAD`.
+3. Run `git status` and stage only the skill folder, the catalog file, and any root conventions file the author agreed to change (`git add <skill-name> <catalog-file>`), not `git add -A`: downloads, caches and test output left in the repo folder would otherwise end up in the patch. Then commit with a clear message: `Add <skill-name> skill`, and check the file list with `git show --stat HEAD`.
 4. `git format-patch <DEFAULT_BRANCH> --stdout > add-<skill-name>.patch`
 5. Check it applies: clone the default branch fresh into a temporary folder, `git am` the patch there, and run `scripts/check_skill.py` on the result.
 

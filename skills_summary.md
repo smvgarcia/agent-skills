@@ -37,7 +37,7 @@ The agent reads the whole repo, including its history, runs the tests and a depe
 
 ## `skill-authoring-workflow`
 
-Guides you through creating or updating a skill, the way the skills in this repo were made. It interviews you first, keeping any unanswered questions visible until you answer them, and reads any guidance you want followed, confirming its understanding with you before building on it. It then drafts a skill that matches your repo's conventions, writes tests, checks the package, and delivers a patch and a `.skill` file. It asks how you want to describe the AI's role rather than guessing.
+Guides you through creating or updating a skill, [the way the skills in this repo were made](CONTRIBUTING.md). It interviews you first, keeping any unanswered questions visible until you answer them, and reads any guidance you want followed, confirming its understanding with you before building on it. It then drafts a skill that matches your repo's conventions, writes tests, checks the package, and delivers a patch and a `.skill` file. It asks how you want to describe the AI's role rather than guessing.
 
 Use it when you want to turn a way of working into a skill, add a skill to a skills repo, or change an existing skill.
 
