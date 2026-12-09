@@ -20,7 +20,7 @@ compatibility: >-
   the skill, but the author runs the checks and packaging.
 metadata:
   author: smvgarcia
-  ai-assistance: Drafted with Claude; designed, directed and reviewed by smvgarcia
+  ai-assistance: Drafted with Claude; designed, directed and edited by smvgarcia
   version: "0.0.2"
   category: development
 ---
