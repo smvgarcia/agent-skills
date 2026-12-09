@@ -1,0 +1,5 @@
+sites:
+  - name: docs
+    host: docs.example.org
+  - name: portal
+    host: portal.example.org

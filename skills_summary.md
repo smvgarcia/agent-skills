@@ -1,7 +1,7 @@
 # Agent skills in this repo and what they do  
 
 <div align="right">
-  Updated: Dec 8, 2026
+  Updated: Dec 9, 2026
 </div>
 
 *To see a Table of Contents, click the list icon next to the edit pencil icon in the upper right corner of this file.*  
@@ -20,3 +20,17 @@ Use it when you want an AI agent to build or extend a script, CLI tool, schedule
 - "Add a `--dry-run` option to the backup script we built last week." (Attach the script.)
 
 For a new tool, the agent asks a few questions in one message before writing any code (where the code should live, how much testing you want, how thoroughly to verify), then proposes a short plan for you to confirm. For a small change to an existing tool, it skips the questions and makes the change.
+
+## `ai-tool-security-review`
+
+Reviews the security of a small tool that an AI mostly wrote, for a maintainer who isn't a developer. It checks the code, git history, dependencies, deployment files and CI, and ranks what it finds as Fix now, Fix soon or Low, in plain language. It tells you which GitHub settings to check rather than guessing whether they're on, and asks how you want to describe the AI's role and the security work in your docs. It makes code fixes only if you ask, on a branch, with tests and a patch to apply.
+
+Use it before you share an AI-built tool, schedule it to run unattended, or make its repo public.
+
+**Try it:**
+
+- "I built this Slack bot with ChatGPT and I'm not a programmer. Can you do a security review? Here's the repo: github.com/…"
+- "Is this script safe to run on our shared server every night?" (Attach the files.)
+- "Please make the fixes from your review." (After a review.)
+
+The agent reads the whole repo, including its history, runs the tests and a dependency check where it can, and writes a report with settings for you to check and suggested wording for your README. It doesn't change any code until you ask.

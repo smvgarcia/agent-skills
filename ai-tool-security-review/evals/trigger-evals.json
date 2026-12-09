@@ -1,0 +1,66 @@
+[
+  {
+    "query": "i built a slack bot with chatgpt and i'm not a coder. can you check it's safe before i give it to my team? here's the repo link",
+    "should_trigger": true
+  },
+  {
+    "query": "Can you do a security review of github.com/me/expense-tracker? Claude wrote most of it and I want to know what settings I should change.",
+    "should_trigger": true
+  },
+  {
+    "query": "I vibe-coded a little Flask app for our book club's signups. Is there anything dangerous in it? Code attached.",
+    "should_trigger": true
+  },
+  {
+    "query": "Please harden this cron script that posts our sales numbers to Teams. I don't really understand the code, an AI wrote it.",
+    "should_trigger": true
+  },
+  {
+    "query": "I think I might have committed an API key to my repo last month. Can you go through the repo and tell me what else is risky?",
+    "should_trigger": true
+  },
+  {
+    "query": "audit my GitHub repo for security problems before I make it public. I'm not a developer",
+    "should_trigger": true
+  },
+  {
+    "query": "Copilot generated this script that downloads files and unzips them. Is it safe to run on our shared server every night?",
+    "should_trigger": true
+  },
+  {
+    "query": "Is my AI-built Chrome extension safe? What should I fix? Repo: github.com/x/tab-saver",
+    "should_trigger": true
+  },
+  {
+    "query": "What's the difference between a DoS and a DDoS attack?",
+    "should_trigger": false
+  },
+  {
+    "query": "Write me a Python script that pings our sites and posts to Slack when one is down.",
+    "should_trigger": false
+  },
+  {
+    "query": "Can you explain what GitHub Dependabot does?",
+    "should_trigger": false
+  },
+  {
+    "query": "Our company needs a SOC 2 audit. What does the process involve?",
+    "should_trigger": false
+  },
+  {
+    "query": "Help me write a penetration test plan for our client's production network.",
+    "should_trigger": false
+  },
+  {
+    "query": "Fix the bug where my script crashes on empty CSV files. Code attached.",
+    "should_trigger": false
+  },
+  {
+    "query": "Add a --dry-run flag to the backup script we built last week.",
+    "should_trigger": false
+  },
+  {
+    "query": "Summarize the OWASP Top 10 for a slide in my talk.",
+    "should_trigger": false
+  }
+]
