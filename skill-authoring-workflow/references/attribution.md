@@ -9,6 +9,7 @@ Read this at step 8. Only the author knows who did what, so the agent drafts the
 3. What to ask
 4. Rules for the wording
 5. Draft wording
+6. Remind the author to update it later
 
 ## 1. Where attribution appears
 
@@ -62,3 +63,13 @@ Adapt these; don't paste them unchanged.
 - **The author directed it and reviewed the text:** "Drafted with *AI tool* under the direction of *author*, who reviewed all text"
 - **The author directed it but hasn't reviewed everything:** "Drafted with *AI tool* under the direction of *author*"
 - **Mostly the author's own writing:** "Written by *author*, with editing help from *AI tool*"
+
+## 6. Remind the author to update it later
+
+If the confirmed wording doesn't say the author both reviewed and edited the text (for example the second or third draft in section 5), add a one-line reminder after confirming it:
+
+> If you review or edit the text later, you can update this line, and anywhere else that describes the AI's role, such as the catalog entry, to match. In this repo that also means bumping the version (for example 0.1.0 to 0.1.1).
+
+Leave out the version sentence if the repo doesn't use `metadata.version`.
+
+Include the reminder again at delivery, in the list of what stays manual (`SKILL.md` step 11). When the author comes back to update the skill, check whether they've reviewed or edited the text since the wording was set, and if so offer to update it (`delivery.md` section 6).
