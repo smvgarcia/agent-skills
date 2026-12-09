@@ -197,7 +197,7 @@ Skip this step if there's no guidance.
 2. Add the catalog entry, if the repo has a catalog.
 3. Commit only the skill folder and catalog file on a branch off `DEFAULT_BRANCH`, check the commit's file list, make the patch, and check it applies to a fresh clone.
 4. Build the `.skill` file with `bash scripts/package_skill.sh <skill-folder> <output-folder>`, and a ZIP of the folder.
-5. Present the three files with the apply steps, and list what stays manual: any open questions (including attribution), running the tests in a fresh setting, and publishing a release.
+5. Present the three files with the apply steps, and list what stays manual: any open questions (including attribution), running the tests in a fresh setting, and publishing a release. If the confirmed attribution wording doesn't say the author both reviewed and edited the text, include the reminder from `references/attribution.md` section 6.
 
 **Check:** the patch applies cleanly to a fresh clone of `DEFAULT_BRANCH`, and `scripts/check_skill.py` passes there.
 
@@ -236,7 +236,7 @@ Authors often ask what a term means, why the skill is structured a certain way, 
 | `references/guidance-research.md` | Step 3 | Getting full text, reading against examples, confirming your reading, conflicts, failure table |
 | `references/skill-structure.md` | Steps 5 and 6 | Folder layout, writing the description, `SKILL.md` sections, step format, reference files, scripts, style, a template |
 | `references/evals.md` | Steps 7 and 10 | Test formats, trigger and behavior tests, writing expectations, fixtures, the evals README, running tests here, handing off to `skill-creator` |
-| `references/attribution.md` | Step 8 | Where attribution appears, the placeholder, what to ask, wording rules, draft wording |
+| `references/attribution.md` | Step 8; steps 11 and 12 | Where attribution appears, the placeholder, what to ask, wording rules, draft wording, reminding the author to update it later |
 | `references/delivery.md` | Steps 11 and 12 | Deliverables, the catalog entry, making and checking the patch, packaging, instructions for the author, updates, what stays manual |
 | `scripts/check_skill.py` | Step 9 | Read-only checker: format rules, broken or unmentioned file links, TODOs, test files, catalog entry |
 | `scripts/package_skill.sh` | Step 11 | Builds the `.skill` file, leaving out `evals/` |

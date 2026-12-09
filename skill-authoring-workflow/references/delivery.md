@@ -66,8 +66,9 @@ When the author asks for changes after delivery:
 1. Make the change on the same branch.
 2. Update the matching test expectations in the same commit, and the evals README if a test's purpose changed.
 3. If the author hasn't applied the earlier patch yet, amend the commit (`git commit --amend`) so there's still one patch; say it replaces the earlier one. If they have, make a new commit and a new patch on top.
-4. Bump `metadata.version` if the repo uses one: minor for a behaviour change, patch for a wording fix.
-5. Re-run `scripts/check_skill.py` and the validator, and regenerate all three deliverables.
+4. If the author has reviewed or edited the text since the attribution wording was set, offer to update the wording to match (see `attribution.md` section 6). Change it only once they confirm the new wording.
+5. Bump `metadata.version` if the repo uses one: minor for a behaviour change, patch for a wording fix.
+6. Re-run `scripts/check_skill.py` and the validator, and regenerate all three deliverables.
 
 ## 7. What stays manual
 

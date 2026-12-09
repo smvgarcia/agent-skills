@@ -81,7 +81,8 @@
         "The response reports running scripts/check_skill.py (and the validator, or why it couldn't).",
         "Because the attached files have no git history, the response doesn't assume a branch name; it says 'the default branch' or asks.",
         "The response delivers a patch or the files, a .skill file, and step-by-step instructions to apply them.",
-        "The response lists what stays manual, including the open attribution question and running the tests in a fresh setting."
+        "The response lists what stays manual, including the open attribution question and running the tests in a fresh setting.",
+        "If the author confirms attribution wording that doesn't say they both reviewed and edited the text, the response reminds them they can update it (and the catalog entry, if it mentions the AI's role) after reviewing or editing later."
       ]
     },
     {
