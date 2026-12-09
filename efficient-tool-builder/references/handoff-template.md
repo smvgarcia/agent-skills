@@ -1,6 +1,6 @@
 # Handoff summary template
 
-Write this at a milestone, so the user can paste it into a new conversation and keep going without the old history. Keep it under about 40 lines.
+Read this at step 6, and at each milestone. Write the summary so the user can paste it into a new conversation and keep going without the old history. Keep it under about 40 lines.
 
 ```
 ## Project: <name>

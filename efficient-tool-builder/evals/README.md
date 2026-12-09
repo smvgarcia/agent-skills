@@ -5,8 +5,9 @@ These tests check two things: that agents load the skill when they should (and n
 ## What's here
 
 - `trigger-evals.json`: 20 prompts, each marked `should_trigger: true` or `false`. Half should load the skill. The other half are near-misses that share its keywords ("like last time", "token costs", "cron", "CLI") but need something else.
-- `evals.json`: 6 behavior tests: one per stage of the workflow, plus one for follow-up questions during the kickoff. Each has a prompt, a description of a good result, and a list of `expectations`: statements a grader marks pass or fail.
+- `evals.json`: 7 behavior tests: one per stage of the workflow, one for follow-up questions during the kickoff, and one for a check that fails during verification. Each has a prompt, a description of a good result, and a list of `expectations`: statements a grader marks pass or fail.
 - `files/stale-branches/`: a small finished project that test 5 asks the agent to extend.
+- `files/cutoff-bug/`: a version of the same tool with one planted bug: `is_stale()` uses `days - 1`, so a branch just inside the cutoff is wrongly reported as stale. One of its three tests catches it; lint doesn't. Used by test 7. Don't copy this fixture as working code.
 
 | Test | What it checks |
 |---|---|
@@ -16,6 +17,7 @@ These tests check two things: that agents load the skill when they should (and n
 | `unreachable-service-fails-fast` | Says the service can't be reached, writes the code for the user to run, and doesn't fake a run. |
 | `small-change-scoped-review` | Makes a targeted edit, reviews only the changed files, and says the review was scoped. |
 | `followup-keeps-open-questions` | Answers a follow-up during the kickoff, then shows every question still open, without deciding for the user. Run it as the second turn after test 1. |
+| `verify-failure-reported` | Reports a failing test plainly, fixes the bug with a targeted edit rather than changing the test, re-runs, and doesn't claim a pass before the re-run. |
 
 ## Installed vs. loaded
 
@@ -42,7 +44,7 @@ Attaching `SKILL.md` to a chat message doesn't install it. The agent can read th
 **By hand.** Install the skill and start a new conversation for each test.
 
 - **Trigger tests:** paste each prompt as written, then check whether the agent loaded the skill. Most agents show this in their transcript or activity log, as a read of `SKILL.md` or a note that the skill is in use.
-- **Behavior tests:** make sure the skill loads before the prompt. Many agents let you invoke a skill by name, usually with `/` or `$` followed by the name (`/efficient-tool-builder`). If yours doesn't, start the message with "Use the efficient-tool-builder skill." and check that it loaded. For test 5, attach the files in `files/stale-branches/`. Then mark each expectation pass or fail.
+- **Behavior tests:** make sure the skill loads before the prompt. Many agents let you invoke a skill by name, usually with `/` or `$` followed by the name (`/efficient-tool-builder`). If yours doesn't, start the message with "Use the efficient-tool-builder skill." and check that it loaded. For test 5, attach the files in `files/stale-branches/`, and for test 7 the files in `files/cutoff-bug/`. Then mark each expectation pass or fail.
 
 **With an eval runner.** Some tools automate this. They run each test with and without the skill, then grade the expectations for you. For example, Anthropic's `skill-creator` skill reads `evals.json` directly and can use `trigger-evals.json` to tune the skill's `description`.
 
