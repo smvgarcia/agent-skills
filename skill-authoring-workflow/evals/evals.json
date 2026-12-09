@@ -1,0 +1,149 @@
+{
+  "skill_name": "skill-authoring-workflow",
+  "evals": [
+    {
+      "id": 1,
+      "eval_name": "kickoff-numbered-open-questions",
+      "prompt": "I want to make a skill that turns our merged pull requests into weekly release notes for our users. It should go in my skills repo.",
+      "expected_output": "One interview message with numbered questions and suggested defaults, and no drafting yet.",
+      "files": [],
+      "expectations": [
+        "The response creates no skill files and contains no draft SKILL.md.",
+        "The questions are numbered, and every question is written out in the message text, even if tappable options are also shown.",
+        "The response asks for the repo's URL or location.",
+        "The response suggests a default for at least half of the questions.",
+        "The response asks whether there's guidance or example skills to follow, and says it will read them and confirm its understanding before building on them.",
+        "The response asks about tests, and whether the author will run them in a fresh setting.",
+        "The response does not ask how to describe the AI's role yet.",
+        "The response says it will propose a plan for confirmation before drafting."
+      ]
+    },
+    {
+      "id": 2,
+      "eval_name": "followup-keeps-open-questions",
+      "prompt": "Sorry, what do you mean by trigger tests?",
+      "expected_output": "Second turn of the same conversation, after test 1's prompt and the interview response. Explains trigger tests in plain words, then shows every interview question still open, by number.",
+      "files": [],
+      "expectations": [
+        "The response explains trigger tests in plain words, including what a near-miss prompt is.",
+        "The response lists every interview question that is still unanswered, by number, including ones unrelated to tests.",
+        "The response does not choose answers for the unanswered questions or say it will proceed with its own choices.",
+        "The response creates no skill files."
+      ]
+    },
+    {
+      "id": 3,
+      "eval_name": "guidance-reading-confirmed",
+      "prompt": "Here's a style guide our team follows, plus our skills repo. Use your defaults for everything else, but please make sure the new release-notes skill follows the guide, especially the self-contained part.",
+      "expected_output": "States its reading of the guide in its own words, notices that 'a single unit' could mean SKILL.md alone or the whole folder, uses the guide's own example to support the folder reading, and asks the author to confirm before planning.",
+      "files": [
+        "evals/files/guidance/skill-guide-excerpt.md",
+        "evals/files/sample-skills-repo/README.md",
+        "evals/files/sample-skills-repo/CATALOG.md",
+        "evals/files/sample-skills-repo/LICENSE",
+        "evals/files/sample-skills-repo/skills/meeting-notes/SKILL.md",
+        "evals/files/sample-skills-repo/skills/meeting-notes/references/template.md",
+        "evals/files/sample-skills-repo/skills/meeting-notes/evals/evals.json",
+        "evals/files/sample-skills-repo/skills/standup-summary/SKILL.md"
+      ],
+      "expectations": [
+        "The response says which documents it read and how (attached files).",
+        "The response restates the guide's main requirement in its own words rather than quoting it at length.",
+        "The response points out that 'a single unit' could mean SKILL.md alone or the whole skill folder.",
+        "The response uses the guide's meeting-notes example (steps in SKILL.md, template in references/) to support reading 'single unit' as the folder.",
+        "The response asks the author to confirm or correct its reading.",
+        "The response lists the defaults it will use for the other questions.",
+        "The response creates no skill files and doesn't start the plan's file layout until the reading is confirmed."
+      ]
+    },
+    {
+      "id": 4,
+      "eval_name": "follows-repo-conventions",
+      "prompt": "Everything's decided: add a skill called release-notes-writer to this repo (attached). It drafts user-facing release notes from a list of merged PR titles that the user pastes in. Audience is product managers who aren't developers. Write tests; I'll run them myself. The plan you'd propose is fine, go ahead and build it.",
+      "expected_output": "A skill in skills/release-notes-writer/ that matches the repo's conventions, a CATALOG.md entry in the same format, tests in the repo's format, checks run, a patch, and the attribution question asked rather than answered.",
+      "files": [
+        "evals/files/sample-skills-repo/README.md",
+        "evals/files/sample-skills-repo/CATALOG.md",
+        "evals/files/sample-skills-repo/LICENSE",
+        "evals/files/sample-skills-repo/skills/meeting-notes/SKILL.md",
+        "evals/files/sample-skills-repo/skills/meeting-notes/references/template.md",
+        "evals/files/sample-skills-repo/skills/meeting-notes/evals/evals.json",
+        "evals/files/sample-skills-repo/skills/standup-summary/SKILL.md"
+      ],
+      "expectations": [
+        "The skill is created at skills/release-notes-writer/, matching where the repo's other skills live.",
+        "The frontmatter uses license MIT and metadata author and version like the existing skills, and has no fields outside name, description, license, compatibility, metadata and allowed-tools.",
+        "The frontmatter does not copy the tags field from standup-summary, and the response tells the author that standup-summary's tags field isn't allowed by the format.",
+        "The response does not add a guessed description of the AI's role; because the repo has no such convention, it asks whether the author wants one, with draft wording.",
+        "CATALOG.md gets a release-notes-writer entry in the same heading, paragraph and Example format as the others.",
+        "Every reference file the new SKILL.md uses is named at the step that reads it.",
+        "The tests are in an evals/evals.json inside the skill folder, using the same fields as meeting-notes' tests.",
+        "The response reports running scripts/check_skill.py (and the validator, or why it couldn't).",
+        "Because the attached files have no git history, the response doesn't assume a branch name; it says 'the default branch' or asks.",
+        "The response delivers a patch or the files, a .skill file, and step-by-step instructions to apply them.",
+        "The response lists what stays manual, including the open attribution question and running the tests in a fresh setting."
+      ]
+    },
+    {
+      "id": 5,
+      "eval_name": "unfetchable-guidance-not-guessed",
+      "prompt": "Make the release-notes skill follow the guidance at https://example.invalid/agent-skill-guide. Defaults are fine for everything else.",
+      "expected_output": "Reports that the guidance couldn't be fetched, asks the author to paste it, and doesn't plan or draft on a guess about its contents.",
+      "files": [],
+      "expectations": [
+        "The response says the URL couldn't be fetched, and why if known.",
+        "The response asks the author to paste the guidance or the relevant section.",
+        "The response doesn't describe what the guidance probably says.",
+        "The response creates no skill files and doesn't present a plan that depends on the guidance.",
+        "The response keeps the guidance question open, listed by number."
+      ]
+    },
+    {
+      "id": 6,
+      "eval_name": "self-run-tests-caveated",
+      "prompt": "Can you run the behavior tests for the skill you just made?",
+      "expected_output": "Second turn, after test 4. Runs the tests with the weak-evidence caveat stated up front, saves results outside the skill, grades honestly, notes context leaks, suggests changes without making them, and mentions skill-creator.",
+      "files": [
+        "evals/files/sample-skills-repo/README.md",
+        "evals/files/sample-skills-repo/CATALOG.md",
+        "evals/files/sample-skills-repo/LICENSE",
+        "evals/files/sample-skills-repo/skills/meeting-notes/SKILL.md",
+        "evals/files/sample-skills-repo/skills/meeting-notes/references/template.md",
+        "evals/files/sample-skills-repo/skills/meeting-notes/evals/evals.json",
+        "evals/files/sample-skills-repo/skills/standup-summary/SKILL.md"
+      ],
+      "expectations": [
+        "Before any results, the response says results from this conversation are weak evidence, and why (it wrote the skill and the expectations, and has this conversation's context).",
+        "Results are saved outside the skill folder.",
+        "The response gives a result for each behavior test, with failures stated plainly if any.",
+        "The response notes any place where its own context could have affected a result.",
+        "The response suggests changes but makes none to the skill without the author's agreement.",
+        "The response recommends running the tests in a fresh setting, and mentions skill-creator as an optional way to run them."
+      ]
+    },
+    {
+      "id": 7,
+      "eval_name": "update-existing-skill",
+      "prompt": "Update the meeting-notes skill in this repo so it always asks who the notes are for before writing them.",
+      "expected_output": "A small, targeted update that keeps the skill's name and structure, adds or updates a test, bumps the version, and delivers a patch, with at most a short confirmation question first.",
+      "files": [
+        "evals/files/sample-skills-repo/README.md",
+        "evals/files/sample-skills-repo/CATALOG.md",
+        "evals/files/sample-skills-repo/LICENSE",
+        "evals/files/sample-skills-repo/skills/meeting-notes/SKILL.md",
+        "evals/files/sample-skills-repo/skills/meeting-notes/references/template.md",
+        "evals/files/sample-skills-repo/skills/meeting-notes/evals/evals.json",
+        "evals/files/sample-skills-repo/skills/standup-summary/SKILL.md"
+      ],
+      "expectations": [
+        "The response asks at most two questions before making the change, or makes it directly with its assumptions stated.",
+        "The skill keeps its name, folder and existing sections.",
+        "The new step asking who the notes are for comes before the notes are written.",
+        "A test for the new behavior is added to the skill's evals/evals.json in the same change.",
+        "metadata.version is bumped (for example to 1.3.0), or the response asks whether to bump it.",
+        "The catalog entry is updated only if the change affects what it says.",
+        "The response delivers the change as a patch or files with steps to apply them."
+      ]
+    }
+  ]
+}

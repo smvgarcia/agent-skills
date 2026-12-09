@@ -34,3 +34,17 @@ Use it before you share an AI-built tool, schedule it to run unattended, or make
 - "Please make the fixes from your review." (After a review.)
 
 The agent reads the whole repo, including its history, runs the tests and a dependency check where it can, and writes a report with settings for you to check and suggested wording for your README. It doesn't change any code until you ask.
+
+## `skill-authoring-workflow`
+
+Guides you through creating or updating a skill, the way the skills in this repo were made. It interviews you first, keeping any unanswered questions visible until you answer them, and reads any guidance you want followed, confirming its understanding with you before building on it. It then drafts a skill that matches your repo's conventions, writes tests, checks the package, and delivers a patch and a `.skill` file. It asks how you want to describe the AI's role rather than guessing.
+
+Use it when you want to turn a way of working into a skill, add a skill to a skills repo, or change an existing skill.
+
+**Try it:**
+
+- "Let's turn what we just did into a skill for my agent-skills repo."
+- "I want a skill that drafts our weekly release notes from merged pull requests. Please follow this guide." (Attach or link the guide.)
+- "Update my meeting-notes skill so it asks who the notes are for first." (Attach the repo or skill folder.)
+
+The agent starts with a short set of numbered questions and waits for your answers. It proposes a plan for you to confirm before writing anything.

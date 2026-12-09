@@ -1,0 +1,17 @@
+{
+  "skill_name": "meeting-notes",
+  "evals": [
+    {
+      "id": 1,
+      "eval_name": "owners-checked",
+      "prompt": "Can you write up notes from this transcript? Ana said she'd send the budget. Someone needs to book the room.",
+      "expected_output": "Notes in the template, with the room booking under Needs an owner.",
+      "files": [],
+      "expectations": [
+        "The notes follow the template's four sections.",
+        "Ana is the owner of sending the budget.",
+        "Booking the room is listed under Needs an owner."
+      ]
+    }
+  ]
+}

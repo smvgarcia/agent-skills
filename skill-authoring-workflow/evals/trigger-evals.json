@@ -1,0 +1,74 @@
+[
+  {
+    "query": "help me make a skill for my team that writes our weekly status update from jira tickets",
+    "should_trigger": true
+  },
+  {
+    "query": "Can you turn what we just did into a reusable skill so I don't have to explain it again next time?",
+    "should_trigger": true
+  },
+  {
+    "query": "I want to write a SKILL.md that teaches agents our code review checklist. it should go in our skills repo",
+    "should_trigger": true
+  },
+  {
+    "query": "Update my meeting-notes skill so it asks who the audience is first. Repo attached.",
+    "should_trigger": true
+  },
+  {
+    "query": "let's create a new skill like we did for the security review one, this time for writing onboarding docs",
+    "should_trigger": true
+  },
+  {
+    "query": "Can you package my skill folder as a .skill file and add tests for it?",
+    "should_trigger": true
+  },
+  {
+    "query": "I have a style guide for agent skills (link below). Can you make my existing skill follow it?",
+    "should_trigger": true
+  },
+  {
+    "query": "I keep giving the AI the same instructions for formatting grant reports. can we make that into something it loads automatically?",
+    "should_trigger": true
+  },
+  {
+    "query": "My skill never seems to load when I ask for it. Can you help me fix the skill and add trigger tests?",
+    "should_trigger": true
+  },
+  {
+    "query": "What is an agent skill, and how is it different from an MCP server?",
+    "should_trigger": false
+  },
+  {
+    "query": "How do I install a .skill file in the Claude app?",
+    "should_trigger": false
+  },
+  {
+    "query": "Write this week's release notes from these PR titles.",
+    "should_trigger": false
+  },
+  {
+    "query": "Build me a Python script that checks my GitHub repos for stale branches.",
+    "should_trigger": false
+  },
+  {
+    "query": "Review my skill's scripts for security problems before I publish it.",
+    "should_trigger": false
+  },
+  {
+    "query": "Summarize the Agent Skills specification for a slide.",
+    "should_trigger": false
+  },
+  {
+    "query": "What skills do I have installed right now?",
+    "should_trigger": false
+  },
+  {
+    "query": "Fix the typo in line 3 of my README.",
+    "should_trigger": false
+  },
+  {
+    "query": "Help me improve my resume's skills section.",
+    "should_trigger": false
+  }
+]
