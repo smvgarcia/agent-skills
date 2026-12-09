@@ -1,16 +1,20 @@
 ---
 name: efficient-tool-builder
 description: A cost-efficient workflow for building a script, CLI tool, automation or small code repository with the user over a conversation. It agrees the requirements up front, builds everything before reviewing, verifies at a depth the user chooses, writes docs once at the end, and hands off to a fresh conversation at milestones. Use this whenever the user wants to create or extend a tool, script, scheduled job, CI check, Slack/notification bot or small repo, and especially when they mention keeping compute, cost, tokens or conversation length down, or say "like last time" about building a tool.
+license: Apache-2.0
+compatibility: Works best in agents that can create and edit files and run code. Without them, the agent can still plan and write the tool, but the user runs the verification steps.
+metadata:
+  author: smvgarcia
+  ai-assistance: Drafted with Claude; designed, directed and edited by smvgarcia
+  version: "0.1.0"
+  category: development
 ---
 
 # Efficient tool builder
 
-Building a tool over a long conversation gets expensive for three reasons:
-- **Rework from decisions that change midway:** where the code lives, what's tested, how it's laid out.
-- **Repeated full-project passes:** re-reading every file for each review, re-verifying everything, rewriting the docs after every feature.
-- **A growing history:** every turn reprocesses the whole conversation, so late turns cost more than early ones.
+Build a script, CLI tool, automation or small repo with the user in as few, cheap turns as possible: agree the brief once, build before reviewing, verify at the depth the user chose, and hand off at milestones.
 
-This workflow avoids all three. The user still gets well-built, well-commented code; it just gets there in fewer, cheaper turns.
+Long builds get expensive in three ways: rework from decisions that change midway, repeated full-project passes, and a growing conversation history. Each section below targets one of these.
 
 ## 1. Kickoff: agree the brief in one round
 
