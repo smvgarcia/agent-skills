@@ -17,7 +17,7 @@ The easiest way to follow these conventions is to use the [`skill-authoring-work
 
 - Only the six fields the Agent Skills format allows: `name`, `description`, `license`, `compatibility`, `metadata`, `allowed-tools`. Most skills here use the first five. *Why:* some apps, including claude.ai, reject a skill with any other field. The full rules are in [`conventions.md` section 2](skill-authoring-workflow/references/conventions.md).
 - `license: Apache-2.0`, matching the repo.
-- `metadata` holds `author`, `ai-assistance`, a quoted `version` (`"0.1.0"`) and `category`.
+- `metadata` holds `author`, `ai-assistance` and a quoted `version` (`"0.1.0"`). A `category` and a quoted `updated` date (`"2026-12-12"`) are optional.
 - **The description** says what the skill does, when to use it, and the words people actually say, and ends with a `Trigger terms:` line. *Why:* an agent decides whether to load a skill from its name and description alone. More in [`skill-structure.md` section 2](skill-authoring-workflow/references/skill-structure.md).
 
 ## How the instructions are laid out
@@ -32,7 +32,7 @@ The easiest way to follow these conventions is to use the [`skill-authoring-work
 
 - **Interviews:** questions are numbered and written out in the text, with a suggested default where there's a sensible one. A follow-up question isn't an answer. The agent never decides for the person silently, and open questions stay visible, by number, until they're answered. See [`interview.md`](skill-authoring-workflow/references/interview.md).
 - **Outside guidance:** the agent says in its own words how it reads a guide, and the person confirms that reading before anything is built on it. See [`guidance-research.md`](skill-authoring-workflow/references/guidance-research.md).
-- **Observed, not assumed:** facts about a repo, such as its default branch, come from the repo itself. Anything else is labelled as a guess or asked about.
+- **Observed, not assumed:** facts about a repo, such as its default branch, come from the repo itself. Anything else is labeled as a guess or asked about.
 
 ## Describing the AI's role
 
@@ -52,9 +52,12 @@ Details in [`evals.md`](skill-authoring-workflow/references/evals.md).
 ## Delivering a change
 
 - **Changes come as a patch, with steps to apply it,** plus a `.skill` file and a ZIP of the skill folder. The patch is made on a branch off `main` and checked against a fresh clone.
-- **Bump `metadata.version`:** minor for a change in behaviour, patch for a wording fix. Update the matching tests in the same commit.
+- **Bump `metadata.version`:** minor for a change in behavior, patch for a wording fix. Update the matching tests in the same commit.
 - **Update the skill's entry** in [`skills_summary.md`](skills_summary.md), and its "Updated:" date.
-- **Publishing a release** runs [`.github/workflows/release-skills.yml`](.github/workflows/release-skills.yml), which builds a `.skill` file for each skill, leaving out `evals/`, and attaches them to the release.
+- **Releases come in two kinds:**
+  - **One skill,** tagged `<skill name>-v<version>`, for example `efficient-tool-builder-v0.3.0`. The version in the tag must match the skill's `metadata.version`. This is the usual kind: release a skill when it changes. Title the release with the skill's name and version (for example "efficient-tool-builder 0.3.0"), since GitHub's **Latest** label applies to the whole repo.
+  - **Every skill,** tagged `all-<date>`, for example `all-2026-12-12` (add `.2`, `.3` and so on for another one on the same day). Each skill keeps its own version.
+- **Publishing a release** runs [`.github/workflows/release-skills.yml`](.github/workflows/release-skills.yml). It first runs [`.github/scripts/check_skill_release.py`](.github/scripts/check_skill_release.py), which checks the tag and the frontmatter of each skill in the release against the conventions above: the allowed fields, `license`, the description and its `Trigger terms:` line, `author` and `ai-assistance` (with no TODO placeholders), and a quoted `version`. If anything needs fixing, the release stops with a list. Otherwise it builds a `.skill` file for each skill, leaving out `evals/`, and attaches them to the release. Run the same check before tagging, with the tag you plan to use: for example `python3 .github/scripts/check_skill_release.py efficient-tool-builder-v0.3.0` (needs PyYAML).
 
 Details in [`delivery.md`](skill-authoring-workflow/references/delivery.md).
 

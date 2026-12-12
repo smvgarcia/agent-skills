@@ -1,13 +1,27 @@
-# Builds a .skill file (a ZIP of the skill folder) for every skill in this
-# repo and attaches it to the release, so people can download a ready-made
-# file instead of zipping the folder themselves.
+# Builds a .skill file (a ZIP of the skill folder) for each skill in a
+# release and attaches it, so people can download a ready-made file instead of
+# zipping the folder themselves.
 #
-# Runs when a release is published. The files are built from the folders at
-# the release's tag, so the download always matches the committed skill.
+# Runs when a release is published. Releases come in two kinds:
+# - One skill: tagged <skill name>-v<version>, for example
+#   efficient-tool-builder-v0.3.0. The version must match the skill's SKILL.md.
+# - Every skill: tagged all-<date>, for example all-2026-12-12 (add .2, .3 and
+#   so on for another release the same day). Each skill keeps its own version.
+# Files are built from the skill folders at the release's tag, so downloads
+# always match the committed skills.
 #
-# A skill is any top-level folder containing a SKILL.md file. The build stops
-# with an error if the `name` in a SKILL.md doesn't match its folder name,
-# because skill tools expect the two to match.
+# Before building, .github/scripts/check_skill_release.py checks the tag and
+# each skill's SKILL.md against CONTRIBUTING.md: the tag's form, that the
+# `name` matches the folder (skill tools expect the two to match), the allowed
+# frontmatter fields, the license, the description, the metadata (author,
+# ai-assistance and a quoted version), and that a one-skill tag matches the
+# version. The release stops with a list of anything to fix. You can run
+# the same check locally before tagging:
+#   python3 .github/scripts/check_skill_release.py efficient-tool-builder-v0.3.0
+#   python3 .github/scripts/check_skill_release.py all-2026-12-12
+#
+# Each skill's evals/ folder (tests and their README, for maintainers) is left
+# out of the .skill file, so agents never load it. See CONTRIBUTING.md.
 
 name: Attach skill files to release
 
@@ -28,29 +42,38 @@ jobs:
         with:
           ref: ${{ env.TAG }}
 
-      - name: Build a .skill file for each skill folder
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Install the check's one dependency
+        run: python -m pip install --quiet "pyyaml==6.0.2"
+
+      - name: Check the tag and each skill's SKILL.md
+        id: check
+        run: |
+          set -uo pipefail
+          if ! out=$(python .github/scripts/check_skill_release.py "$TAG"); then
+            echo "$out"
+            echo "::error::The release isn't ready. Fix the problems listed above, then publish the release again."
+            exit 1
+          fi
+          skills=$(echo "$out" | tr '\n' ' ')
+          echo "skills=$skills" >> "$GITHUB_OUTPUT"
+          echo "Checks passed for: $skills($TAG)"
+
+      - name: Build the .skill files
+        env:
+          SKILLS: ${{ steps.check.outputs.skills }}
         run: |
           set -euo pipefail
           mkdir -p dist
-          found=0
-          for skill_md in */SKILL.md; do
-            [ -e "$skill_md" ] || continue
-            dir="${skill_md%/SKILL.md}"
-            # Read `name:` from the frontmatter (between the first two --- lines).
-            name=$(sed -n '2,/^---$/{s/^name:[[:space:]]*//p}' "$skill_md" | head -1 | tr -d "\"'\r")
-            if [ "$name" != "$dir" ]; then
-              echo "::error file=$skill_md::The name in SKILL.md ('$name') doesn't match its folder ('$dir')."
-              exit 1
-            fi
-            # Zip the folder itself (not just its contents), leaving out OS clutter.
-            zip -r -X -q "dist/$dir.skill" "$dir" -x '*.DS_Store' '*/__pycache__/*' '*/evals/*'
-            echo "Built dist/$dir.skill"
-            found=$((found + 1))
+          for skill in $SKILLS; do
+            # Zip the folder itself (not just its contents), leaving out OS and
+            # Python clutter and the tests.
+            zip -r -X -q "dist/$skill.skill" "$skill" -x '*.DS_Store' '*/__pycache__/*' '*.pyc' '*/evals/*'
+            echo "Built dist/$skill.skill"
           done
-          if [ "$found" -eq 0 ]; then
-            echo "::error::No skill folders found. Each skill needs a top-level folder with a SKILL.md file."
-            exit 1
-          fi
 
       - name: Attach the .skill files to the release
         env:
