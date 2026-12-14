@@ -33,11 +33,11 @@ To find your tool's skills folder or upload option, check its documentation, or 
 
 ## How do you try a skill out?
 
-After you install a skill, start a new conversation and ask for something the skill covers. Usually you don't need to name the skill: the agent reads each installed skill's description and loads the one that fits your request. Each skill below has example requests to try.   
+After you install a skill, start a new conversation and ask for something the skill covers. Usually you don't need to name the skill: the agent reads each installed skill's description and loads the one that fits your request. Each skill in the repo has example requests to try in [`skills_summary.md`](skills_summary.md).   
 
-If the agent doesn't use the skill, or you want to be sure it does, name the skill in your message ("Use the efficient-tool-builder skill to…"). Some tools also let you invoke a skill directly, often by typing `/` followed by its name.
+If the agent doesn't use the skill in your test, or if you want to be sure it does, name the skill in your message ("Use the efficient-tool-builder skill to…"). Some tools also let you invoke a skill directly, often by typing `/` followed by its name.
 
-For example requests to try with each skill, see [`skills_summary.md`](skills_summary.md).
+**For example requests to try with each skill, see [`skills_summary.md`](skills_summary.md).**
 
 ## License
 
