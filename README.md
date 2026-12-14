@@ -16,12 +16,16 @@ See [`CONTRIBUTING.md`](CONTRIBUTING.md) for the conventions these skills follow
 
 ## How do you add a skill to your AI tool?
 
+### To get the skills (`.skill` or `.zip` files)  
+
+This repo creates `.skill` files through creating releases. Most releases are for one skill, and are named for it, with the version in the tag (for example, `efficient-tool-builder-v0.3.0`). You can find all the release tags here: https://github.com/smvgarcia/agent-skills/tags. Select the most recent tag that has your skill's name OR references "all", and download the `.skill` file from that release. Releases tagged `all-` and a date (for example, `all-2026-12-12`) include every skill in the repo at that point. *(Note: don't use GitHub's **Latest** label to find the latest release -- the newest release in the whole repo may be for a different skill than you want.)*
+
+### To install (use) the skills  
+
 Each skill is a folder containing a `SKILL.md` file. These skills follow the open [Agent Skills specification](https://agentskills.io/specification), so they can work in any AI tool that supports it. How you install one depends on your tool:
 
 - **Tools that read skills from a folder** (most coding agents): clone this repo, or download it with **Code > Download ZIP**. Then copy the skill's folder (for example, `efficient-tool-builder`, not the whole repo) into your tool's skills folder.
-- **Tools that install skills by upload** (most chat apps): download the skill's `.skill` file from this repo's [Releases](https://github.com/smvgarcia/agent-skills/releases) page and upload it in the tool's skills settings. A `.skill` file is a ZIP of the skill folder. If your tool only accepts `.zip` files, rename it to end in `.zip`.
-
-**Which release to download from:** most releases are for one skill, and are named for it, with the version in the tag (for example, `efficient-tool-builder-v0.3.0`). Pick the newest release named for the skill you want. GitHub's **Latest** label marks the newest release in the whole repo, which may be for a different skill. Releases tagged `all-` and a date (for example, `all-2026-12-12`) include every skill in the repo at that point.
+- **Tools that install skills by upload** (most chat apps): download the skill's `.skill` file [as described above](#to-get-the-skills) and upload it in the tool's skills settings. A `.skill` file is a ZIP of the skill folder. If your tool only accepts `.zip` files, just rename the file to end in `.zip`.
 
 To find your tool's skills folder or upload option, check its documentation, or ask the agent "How do I install a skill?" After installing, make sure the skill is turned on, if your tool has a setting for that.
 
