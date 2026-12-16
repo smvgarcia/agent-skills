@@ -1,3 +1,4 @@
+<!-- human-review: edited, smvgarcia, 2026-12-16 -->
 # Protecting the author's edits
 
 Read this at step 2 when updating an existing skill or any file that already exists, again at step 11 before delivering, and at step 12. Authors spend a long time reviewing and editing some files by hand. An update must keep those edits, change only what it needs to, and show the author each change to those files before making it.
