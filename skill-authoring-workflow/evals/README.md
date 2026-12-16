@@ -1,3 +1,5 @@
+<!-- human-review: reviewed, smvgarcia, 2026-12-16 -->
+
 # Evals for skill-authoring-workflow
 
 These tests check two things: that agents load the skill when they should (and not when they shouldn't), and that they follow it once it's loaded.
