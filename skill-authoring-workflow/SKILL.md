@@ -21,7 +21,7 @@ compatibility: >-
 metadata:
   author: smvgarcia
   ai-assistance: Drafted with Claude; designed, directed and edited by smvgarcia
-  version: "0.1.0"
+  version: "0.2.0"
   category: development
 ---
 
@@ -95,6 +95,7 @@ Throughout: keep the open questions visible. End every reply with any that are s
 3. If the target repo contains a folder for this skill (a `SKILL.md` whose `name` is `skill-authoring-workflow`), run the drift check in section 7.
 4. Write the conventions summary from `references/conventions.md` section 6.
 5. Check the format rules (section 2) and naming (section 3). Note any existing skill that breaks a format rule.
+6. If `MODE` is `update`, or the work changes any file that already exists, read `references/protected-files.md` and do sections 1 to 4 before proposing changes: work from the latest default branch, check for human edits, and check unmerged branches.
 
 **Check:** the summary is written, with "not found" where something doesn't exist, and `DEFAULT_BRANCH` is observed. Any difference between a root conventions file and the skills, or found by the drift check, is in the open questions, and no file has been changed to resolve it.
 
@@ -177,7 +178,7 @@ Skip this step if there's no guidance.
 ### Step 9: Check the package
 
 **Do:**
-1. Run `python3 scripts/check_skill.py <skill-folder> --catalog <catalog-file>` (leave out `--catalog` if there isn't one).
+1. Run `python3 scripts/check_skill.py <skill-folder> --catalog <catalog-file>` (leave out `--catalog` if there isn't one). For an update, add `--protected <repo-folder> --base <DEFAULT_BRANCH>`.
 2. Run the specification's validator if you can: `pip install skills-ref`, then `agentskills validate <skill-folder>`.
 3. Fix every ERROR. Read every WARN and fix it, or tell the author why it's fine. A pending attribution placeholder is expected until step 8 is answered.
 
@@ -198,9 +199,9 @@ Skip this step if there's no guidance.
 **Do:**
 1. Read `references/delivery.md`.
 2. Add the catalog entry, if the repo has a catalog.
-3. Commit only the skill folder, the catalog file, and any root conventions file the author agreed to change, on a branch off `DEFAULT_BRANCH`, check the commit's file list, make the patch, and check it applies to a fresh clone.
+3. Follow `references/protected-files.md` section 8. Commit only the skill folder, the catalog file, and any root conventions file the author agreed to change, with an `AI-Assisted:` trailer, on a branch off `DEFAULT_BRANCH`, check the commit's file list, make the patch, and check it applies to a fresh clone.
 4. Build the `.skill` file with `bash scripts/package_skill.sh <skill-folder> <output-folder>`, and a ZIP of the folder.
-5. Present the three files with the apply steps, and list what stays manual: any open questions (including attribution), running the tests in a fresh setting, and publishing a release. If the confirmed attribution wording doesn't say the author both reviewed and edited the text, include the reminder from `references/attribution.md` section 6.
+5. Present the three files with the apply steps, and list what stays manual: any open questions (including attribution), running the tests in a fresh setting, and publishing a release. If the change touches a protected file, include the review-marker reminder from `references/attribution.md` section 6.
 
 **Check:** the patch applies cleanly to a fresh clone of `DEFAULT_BRANCH`, and `scripts/check_skill.py` passes there.
 
@@ -230,6 +231,7 @@ Authors often ask what a term means, why the skill is structured a certain way, 
 - Presenting tests run in the same conversation as proof the skill works.
 - Forgetting the catalog entry, or the "if this replaces an earlier patch" note.
 - Treating this skill's own `references/conventions.md` as the target repo's conventions file, or resolving a drift difference without asking.
+- Rewriting a file the author has edited, working from an installed or earlier copy, or setting a review marker yourself.
 
 ## References
 
@@ -240,9 +242,10 @@ Authors often ask what a term means, why the skill is structured a certain way, 
 | `references/guidance-research.md` | Step 3 | Getting full text, reading against examples, confirming your reading, conflicts, failure table |
 | `references/skill-structure.md` | Steps 5 and 6 | Folder layout, writing the description, `SKILL.md` sections, step format, reference files, scripts, style, a template |
 | `references/evals.md` | Steps 7 and 10 | Test formats, trigger and behavior tests, writing expectations, fixtures, the evals README, running tests here, handing off to `skill-creator` |
-| `references/attribution.md` | Step 8; steps 11 and 12 | Where attribution appears, the placeholder, what to ask, wording rules, draft wording, reminding the author to update it later |
+| `references/attribution.md` | Step 8; steps 11 and 12 | Where attribution appears, the placeholder, what to ask, wording rules, draft wording, reminding the author about review markers |
+| `references/protected-files.md` | Steps 2, 11 and 12 | Which files are protected, starting from the latest default branch, the human-edit check, unmerged branches, diff proposals, minimal changes, the last-pass review, before delivery, commit trailers, review markers |
 | `references/delivery.md` | Steps 11 and 12 | Deliverables, the catalog entry, making and checking the patch, packaging, instructions for the author, updates, what stays manual |
-| `scripts/check_skill.py` | Step 9 | Read-only checker: format rules, broken or unmentioned file links, TODOs, test files, catalog entry |
+| `scripts/check_skill.py` | Step 9 | Read-only checker: format rules, broken or unmentioned file links, TODOs, test files, catalog entry, and with `--protected`, changes to protected files |
 | `scripts/package_skill.sh` | Step 11 | Builds the `.skill` file, leaving out `evals/` |
 
 ## Related skills

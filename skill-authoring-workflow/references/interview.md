@@ -50,6 +50,7 @@ When the author wants to change a skill that exists already, skip most of sectio
 1. What should change, and why (what went wrong, or what's missing)?
 2. Should the change get a test, and should existing tests change?
 3. Whether to bump the version in `metadata` (if the repo uses one). *Default: a minor bump for a behaviour change, a patch bump for a wording fix.*
+4. Which files to protect, beyond the repo's list or the defaults (`protected-files.md` section 1). Ask once you can list the files the update would change. *Default: the repo's list, or the defaults if there isn't one.*
 
 Keep the existing name, folder and structure unless the author asks otherwise.
 

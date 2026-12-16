@@ -9,7 +9,7 @@ Read this at step 8. Only the author knows who did what, so the agent drafts the
 3. What to ask
 4. Rules for the wording
 5. Draft wording
-6. Remind the author to update it later
+6. Remind the author about the review markers
 
 ## 1. Where attribution appears
 
@@ -63,13 +63,14 @@ Adapt these; don't paste them unchanged.
 - **The author directed it and reviewed the text:** "Drafted with *AI tool* under the direction of *author*, who reviewed all text"
 - **The author directed it but hasn't reviewed everything:** "Drafted with *AI tool* under the direction of *author*"
 - **Mostly the author's own writing:** "Written by *author*, with editing help from *AI tool*"
+- **For a skill that will keep being updated:** "Drafted with *AI tool* under the direction of *author*, who reviews and approves every change, with edits as appropriate". This stays true across updates, so it doesn't need changing each time; the commit trailers and review markers record each update (`protected-files.md` sections 9 and 10).
 
-## 6. Remind the author to update it later
+## 6. Remind the author about the review markers
 
-If the confirmed wording doesn't say the author both reviewed and edited the text (for example the second or third draft in section 5), add a one-line reminder after confirming it:
+When a delivered change touches a protected file (`protected-files.md` section 1), add a reminder at delivery, in the list of what stays manual (`SKILL.md` step 11), one line per file, saying whether the change touched the author's lines (`protected-files.md` section 3):
 
-> If you review or edit the text later, you can update this line, and anywhere else that describes the AI's role, such as the catalog entry, to match. In this repo that also means bumping the version (for example 0.1.0 to 0.1.1).
+> `README.md`: this patch changes 4 lines, none of them yours. Your edits are intact, so keep `edited`. If you review the changes, update the date.
 
-Leave out the version sentence if the repo doesn't use `metadata.version`.
+> `CONTRIBUTING.md`: this patch changes 2 lines you edited (in `0b83ae7`). Check those before approving. Keep `edited` either way.
 
-Include the reminder again at delivery, in the list of what stays manual (`SKILL.md` step 11). When the author comes back to update the skill, check whether they've reviewed or edited the text since the wording was set, and if so offer to update it (`delivery.md` section 6).
+If a protected file has no marker, say so and suggest one. Never add, change or remove a marker yourself; only the author sets it (`protected-files.md` section 10).
