@@ -1,3 +1,5 @@
+<!-- human-review: edited, smvgarcia, 2026-12-15 -->
+
 # Contributing
 
 This file describes how the skills in this repo are built, and why. It's for anyone adding a skill here, and for anyone who wants to borrow the approach for their own skills.
