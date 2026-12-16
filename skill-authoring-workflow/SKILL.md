@@ -25,6 +25,8 @@ metadata:
   category: development
 ---
 
+<!-- human-review: edited, smvgarcia, 2026-12-16 -->
+
 # Skill authoring workflow
 
 Create or update an agent skill with its author: agree what it should do, read any guidance it should follow and confirm that reading, draft a package that fits the target repo, write tests, check it, and deliver it in a form the author can apply in a few steps.
