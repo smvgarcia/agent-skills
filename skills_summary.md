@@ -1,3 +1,5 @@
+<!-- human-review: reviewed, smvgarcia, 2026-12-16 -->
+
 # Agent skills in this repo and what they do  
 
 <div align="right">
