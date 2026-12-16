@@ -8,23 +8,23 @@ The easiest way to follow these conventions is to use the [`skill-authoring-work
 
 ## What a skill is
 
-- **A skill is the whole package:** a top-level folder with `SKILL.md`, plus `references/`, `scripts/` and `evals/` as needed. `SKILL.md` sets the inputs and the order of the steps; detail lives in reference files. *Why:* the agent loads all of `SKILL.md` at once, so it stays short, and each step reads only the detail it needs.
-- **One task per skill.** *Why:* a skill that covers a whole topic recreates the problem it's meant to solve, scattered instructions the agent has to piece together.
-- **The `name` matches the folder name.** *Why:* skill tools expect it, and the release workflow stops if they differ.
+- **A skill is the whole package:** a top-level folder with `SKILL.md`, plus `references/`, `scripts/` and `evals/` as needed. `SKILL.md` sets the inputs and the order of the steps; detail lives in reference files. **Why:** the agent loads all of `SKILL.md` at once, so it stays short, and each step reads only the detail it needs.
+- **One task per skill.** As stated. **Why:** a skill that covers a whole topic recreates the problem it's meant to solve, scattered instructions the agent has to piece together.
+- **The `name` matches the folder name.** As stated. **Why:** skill tools expect it, and the release workflow stops if they differ.
 - **Each skill works on its own.** If two skills need the same file, each gets its own copy.
 
 ## Frontmatter
 
-- Only the six fields the Agent Skills format allows: `name`, `description`, `license`, `compatibility`, `metadata`, `allowed-tools`. Most skills here use the first five. *Why:* some apps, including claude.ai, reject a skill with any other field. The full rules are in [`conventions.md` section 2](skill-authoring-workflow/references/conventions.md).
+- Only the six fields the Agent Skills format allows: `name`, `description`, `license`, `compatibility`, `metadata`, `allowed-tools`. Most skills here use the first five. **Why:** some apps, including claude.ai, reject a skill with any other field. The full rules are in [`conventions.md` section 2](skill-authoring-workflow/references/conventions.md).
 - `license: Apache-2.0`, matching the repo.
 - `metadata` holds `author`, `ai-assistance` and a quoted `version` (`"0.1.0"`). A `category` and a quoted `updated` date (`"2026-12-12"`) are optional.
-- **The description** says what the skill does, when to use it, and the words people actually say, and ends with a `Trigger terms:` line. *Why:* an agent decides whether to load a skill from its name and description alone. More in [`skill-structure.md` section 2](skill-authoring-workflow/references/skill-structure.md).
+- **The description** says what the skill does, when to use it, and the words people actually say, and ends with a `Trigger terms:` line. **Why:** an agent decides whether to load a skill from its name and description alone. More in [`skill-structure.md` section 2](skill-authoring-workflow/references/skill-structure.md).
 
 ## How the instructions are laid out
 
 - **Sections, in order:** When to use, When not to use, Terms, Parameters, Workflow, Follow-up questions, Common mistakes, References, Related skills.
-- **A Parameters table** lists each input, how to get it, and what to do if you can't. *Why:* every value the agent needs has a source and a fallback, so it doesn't guess.
-- **Every workflow step has Do, Check and If it fails.** *Why:* the way to recover from a problem sits next to the action that can cause it, and the agent knows when a step is done.
+- **A Parameters table** lists each input, how to get it, and what to do if you can't. **Why:** every value the agent needs has a source and a fallback, so it doesn't guess.
+- **Every workflow step has Do, Check and If it fails.** As stated. **Why:** the way to recover from a problem sits next to the action that can cause it, and the agent knows when a step is done.
 - **Each step names the reference file to read at that point,** and says what to do if the file can't be read. The References table at the end has a "Read at" column.
 - **Plain language for a maintainer who isn't a developer:** short sentences, technical terms explained the first time, actions named rather than one agent's tools. See [`skill-structure.md` section 7](skill-authoring-workflow/references/skill-structure.md).
 
@@ -45,7 +45,7 @@ Details in [`attribution.md`](skill-authoring-workflow/references/attribution.md
 ## Tests
 
 - **Each skill has an `evals/` folder:** `evals.json` (behavior tests), `trigger-evals.json` (whether the skill loads when it should), a `README.md`, and fixtures in `files/`. Trigger tests that shouldn't load the skill are near-misses that share its keywords. Fixtures use made-up secret formats only.
-- **Run the tests in a fresh setting,** more than once and in more than one agent if you can. *Why:* tests run in the conversation that wrote the skill are weak evidence, because that agent knows what the tests look for.
+- **Run the tests in a fresh setting,** more than once and in more than one agent if you can. **Why:** tests run in the conversation that wrote the skill are weak evidence, because that agent knows what the tests look for.
 
 Details in [`evals.md`](skill-authoring-workflow/references/evals.md).
 
