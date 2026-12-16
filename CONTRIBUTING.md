@@ -40,7 +40,7 @@ The easiest way to follow these conventions is to use the [`skill-authoring-work
 
 - Each skill describes the AI's role in its `metadata.ai-assistance` line.
 - The agent drafts the wording from what happened, asks the person, and leaves the placeholder `TODO, waiting for the author's wording` until they approve it. The wording says who did what, and doesn't imply that anyone reviewed or endorsed the skill unless they did.
-- If the approved wording doesn't say the person both reviewed and edited the text, the agent reminds them to update it if they do so later.
+- When a change touches a protected file, the agent says at delivery whether it touched the person's lines, so they can update the file's review marker. Only the person sets markers.
 
 Details in [`attribution.md`](skill-authoring-workflow/references/attribution.md).
 
@@ -55,6 +55,8 @@ Details in [`evals.md`](skill-authoring-workflow/references/evals.md).
 
 - **Changes come as a patch, with steps to apply it,** plus a `.skill` file and a ZIP of the skill folder. The patch is made on a branch off `main` and checked against a fresh clone.
 - **Bump `metadata.version`:** minor for a change in behavior, patch for a wording fix. Update the matching tests in the same commit.
+- **Protect the person's edits.** Markdown files outside the skill folders, every `SKILL.md` and every `evals/README.md` are protected, or whatever a root `CURATED_FILES.md` lists. The agent works from the latest `main`, reports commits made by hand since its last one, and shows each change to a protected file as a diff for approval before making it. **Why:** these files take a long time to review, and a broad rewrite loses the person's edits.
+- **Commit trailers and review markers.** The agent's commits end with `AI-Assisted: <agent>`; add `Edited-by: <name>` if you change one before committing. A protected file can carry a hidden `<!-- human-review: edited|reviewed, <name>, YYYY-MM-DD -->` line, which only the person sets. **Why:** they record which changes were the agent's and which files the person has reviewed, so later updates keep the person's edits.
 - **Update the skill's entry** in [`skills_summary.md`](skills_summary.md), and its "Updated:" date.
 - **Releases come in two kinds:**
   - **One skill,** tagged `<skill name>-v<version>`, for example `efficient-tool-builder-v0.3.0`. The version in the tag must match the skill's `metadata.version`. This is the usual kind: release a skill when it changes. Title the release with the skill's name and version (for example "efficient-tool-builder 0.3.0"), since GitHub's **Latest** label applies to the whole repo.

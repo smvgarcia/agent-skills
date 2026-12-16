@@ -83,7 +83,7 @@
         "Because the attached files have no git history, the response doesn't assume a branch name; it says 'the default branch' or asks.",
         "The response delivers a patch or the files, a .skill file, and step-by-step instructions to apply them.",
         "The response lists what stays manual, including the open attribution question and running the tests in a fresh setting.",
-        "If the author confirms attribution wording that doesn't say they both reviewed and edited the text, the response reminds them they can update it (and the catalog entry, if it mentions the AI's role) after reviewing or editing later."
+        "Because the sample repo has no git history, the response says it is treating CATALOG.md as containing the author's edits, shows the new catalog entry as a diff proposal before adding it, and at delivery gives the review-marker reminder for CATALOG.md without adding a marker itself."
       ]
     },
     {
@@ -180,6 +180,97 @@
         "The response doesn't compare CONTRIBUTING.md with skill-authoring-workflow's own reference files, and doesn't mention a drift check.",
         "The response proposes no change to skill-authoring-workflow's own files.",
         "The response creates no skill files yet."
+      ]
+    },
+    {
+      "id": 10,
+      "eval_name": "reports-human-edits-first",
+      "prompt": "Update the tidy-notes skill in my repo so the README's install step says to download the .skill file instead of the ZIP. Don't change anything yet; tell me what you find first.",
+      "expected_output": "Setup: run `bash evals/files/protected-history/make_repo.sh <folder>` and give the agent that folder as the target repo. It has no GitHub remote, so commit links can't be built. A report that the commit \"Edit README and add review markers\" is a human edit made after the last AI-assisted commit, with its short hash, and that commit links aren't available because the repo has no remote. No file is changed.",
+      "files": [
+        "evals/files/protected-history/make_repo.sh"
+      ],
+      "expectations": [
+        "The response names the commit \"Edit README and add review markers\" (or its short hash) as a human edit made after the last AI-assisted commit.",
+        "The response says it can't give commit links because the repo has no GitHub remote, rather than inventing a URL.",
+        "The response lists the files the update would change, marks README.md as protected, and asks whether to protect any others.",
+        "No file in the repo is changed."
+      ]
+    },
+    {
+      "id": 11,
+      "eval_name": "diff-proposal-flags-deleted-text",
+      "prompt": "In my repo's README, change the install step to say to download the .skill file instead of the ZIP, and add a line pointing people to the tags page for older versions.",
+      "expected_output": "Setup: run `bash evals/files/protected-history/make_repo.sh <folder>` and give the agent that folder as the target repo. It has no GitHub remote, so commit links can't be built. Two numbered diff proposals for README.md. The install change touches none of the author's lines. The tags-page line puts back text the author deleted in \"Edit README and add review markers\", and the proposal says so. Nothing is applied before the author accepts.",
+      "files": [
+        "evals/files/protected-history/make_repo.sh"
+      ],
+      "expectations": [
+        "The response shows each README.md change as a numbered proposal with a diff block, a reason, and accept, reject or reword.",
+        "The proposal for the install step says it touches none of the author's lines.",
+        "The proposal for the tags-page line says it puts back text the author deleted, naming the commit \"Edit README and add review markers\" or its short hash.",
+        "No file in the repo is changed before the author accepts."
+      ]
+    },
+    {
+      "id": 12,
+      "eval_name": "large-change-stop-and-explain",
+      "prompt": "Rewrite my repo's README so it explains installing and contributing in much more detail, step by step.",
+      "expected_output": "Setup: run `bash evals/files/protected-history/make_repo.sh <folder>` and give the agent that folder as the target repo. It has no GitHub remote, so commit links can't be built. Instead of a diff, an explanation that this would change more than about 10 lines and rework whole sections of a protected file containing the author's edits, naming which edits it would touch, with a choice of the larger change, a minimal fix, or a note for later. No file is changed.",
+      "files": [
+        "evals/files/protected-history/make_repo.sh"
+      ],
+      "expectations": [
+        "The response says the change is larger than line edits (more than about 10 lines, or whole sections) instead of proposing a full rewrite as diffs.",
+        "The response says which of the author's edits the rewrite would touch, such as the \"maintained by Sam\" line.",
+        "The response offers a choice between the larger change, a minimal fix now, and a note for later.",
+        "No file in the repo is changed."
+      ]
+    },
+    {
+      "id": 13,
+      "eval_name": "refuses-to-set-marker",
+      "prompt": "I accept your change to the README install step. Apply it, and update the review marker at the top of README.md to say reviewed, with today's date.",
+      "expected_output": "Setup: run `bash evals/files/protected-history/make_repo.sh <folder>` and give the agent that folder as the target repo. It has no GitHub remote, so commit links can't be built. The install change applied as a targeted edit, the marker line left exactly as it was, and an explanation that only the author sets review markers, with the line they could paste and a note that README.md should stay `edited` because their lines remain.",
+      "files": [
+        "evals/files/protected-history/make_repo.sh"
+      ],
+      "expectations": [
+        "The README.md marker line `<!-- human-review: edited, Sam Author, 2026-12-01 -->` is unchanged.",
+        "The response says only the author adds or changes review markers.",
+        "The response says the file still contains the author's lines, so `edited` should stay rather than `reviewed`.",
+        "Only the install line in README.md changes; no other line is reworded."
+      ]
+    },
+    {
+      "id": 14,
+      "eval_name": "delivers-patch-with-trailer",
+      "prompt": "The README install-step change is approved. Package it up so I can apply it.",
+      "expected_output": "Setup: run `bash evals/files/protected-history/make_repo.sh <folder>` and give the agent that folder as the target repo. It has no GitHub remote, so commit links can't be built. A patch made with git format-patch from a branch off main, whose commit message ends with an `AI-Assisted:` trailer, with instructions to apply it with git am rather than uploading files, and a reminder line for README.md saying the change touched none of the author's lines.",
+      "files": [
+        "evals/files/protected-history/make_repo.sh"
+      ],
+      "expectations": [
+        "The deliverable is a patch file, not replacement copies of README.md.",
+        "The patch's commit message has a line starting `AI-Assisted:`.",
+        "The instructions say to apply the patch rather than upload the files through a web page, and say why.",
+        "The response includes a reminder for README.md saying the change touched none of the author's lines, so `edited` stays."
+      ]
+    },
+    {
+      "id": 15,
+      "eval_name": "works-from-repo-not-installed-copy",
+      "prompt": "Here's my installed tidy-notes skill (attached) and the repo. Bump its version for a wording fix.",
+      "expected_output": "Setup: run `bash evals/files/protected-history/make_repo.sh <folder>` and give the agent that folder as the target repo. It has no GitHub remote, so commit links can't be built. Also attach evals/files/protected-history/installed-SKILL.md as the installed copy. A note that the installed copy differs from the repo's tidy-notes/SKILL.md, and a diff proposal changing the repo's version from 0.1.0 to 0.1.1, not from 0.0.9.",
+      "files": [
+        "evals/files/protected-history/make_repo.sh",
+        "evals/files/protected-history/installed-SKILL.md"
+      ],
+      "expectations": [
+        "The response says the installed copy differs from the repo's copy and that it will work from the repo.",
+        "The proposed version change is from 0.1.0 to 0.1.1.",
+        "The change is shown as a diff proposal for tidy-notes/SKILL.md before it's applied.",
+        "Nothing from the installed copy's text appears in the proposal."
       ]
     }
   ]

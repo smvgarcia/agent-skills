@@ -6,6 +6,12 @@ Read-only: reports problems, changes nothing. Needs Python 3.8+ and PyYAML
 
 Usage:
     python3 check_skill.py <skill-folder> [--catalog <path-to-catalog-file>]
+                           [--protected <repo-folder> --base <git-ref>]
+
+--protected checks the commits between <git-ref> and HEAD in <repo-folder>
+against references/protected-files.md: protected files that changed, large
+changes to them, commits without an AI-Assisted trailer, and review markers
+changed by an AI-assisted commit. It reports WARN lines only.
 
 ERROR lines break the format or the skill's own links, and give exit code 1.
 WARN lines are worth a look but may be fine. Exit code 2 means the check
@@ -18,7 +24,9 @@ For the official format check, also run the specification's validator:
 import argparse
 import json
 import os
+import fnmatch
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -32,6 +40,9 @@ ALLOWED_KEYS = {"name", "description", "license", "compatibility", "metadata", "
 NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 PATH_RE = re.compile(r"\b((?:references|scripts|assets)/[A-Za-z0-9_.\-/]+[A-Za-z0-9_])")
 TODO_RE = re.compile(r"\bTODO\b")
+LIST_ITEM_RE = re.compile(r"^\s*[-*]\s+`([^`]+)`")
+MARKER_RE = re.compile(r"^<!-- human-review: (edited|reviewed), .+, \d{4}-\d{2}-\d{2} -->$")
+LARGE_CHANGE = 10
 TEXT_SUFFIXES = {".md", ".py", ".sh", ".json", ".yaml", ".yml", ".txt", ".js", ".ts"}
 
 errors, warnings = [], []
@@ -221,11 +232,94 @@ def check_evals(folder, name):
         warn("No evals/README.md explaining how to run the tests.")
 
 
+def git(repo, *args):
+    out = subprocess.run(["git", "-C", str(repo), *args], capture_output=True, text=True)
+    if out.returncode != 0:
+        raise RuntimeError(out.stderr.strip() or f"git {' '.join(args)} failed")
+    return out.stdout
+
+
+def protected_patterns(repo):
+    """Paths or globs from the repo's curated-files list, or None for the defaults."""
+    lst = repo / "CURATED_FILES.md"
+    if not lst.exists():
+        return None
+    pats, in_section = [], False
+    for line in lst.read_text(encoding="utf-8").splitlines():
+        if line.startswith("#"):
+            in_section = "protected" in line.lower()
+            continue
+        m = LIST_ITEM_RE.match(line)
+        if in_section and m:
+            pats.append(m.group(1))
+    return pats
+
+
+def is_protected(path, patterns, skill_dirs):
+    if path == "CURATED_FILES.md":
+        return True
+    if patterns is not None:
+        return any(fnmatch.fnmatch(path, pat) for pat in patterns)
+    if "/evals/files/" in "/" + path:
+        return False
+    if path.endswith("SKILL.md") or path.endswith("evals/README.md"):
+        return True
+    in_skill = any(path.startswith(d + "/") for d in skill_dirs)
+    return path.endswith(".md") and not in_skill
+
+
+def check_protected(repo, base):
+    repo = repo.resolve()
+    try:
+        files = git(repo, "ls-files").splitlines()
+        changed = git(repo, "diff", "--numstat", f"{base}...HEAD").splitlines()
+        log = git(repo, "log", "--format=%h%x00%B%x01", f"{base}..HEAD")
+    except RuntimeError as e:
+        warn(f"--protected couldn't run: {e}")
+        return
+    skill_dirs = {str(Path(f).parent) for f in files if Path(f).name == "SKILL.md"}
+    patterns = protected_patterns(repo)
+    if patterns is None:
+        warn("No CURATED_FILES.md at the repo root: using the default protected files.")
+    for row in changed:
+        added, deleted, path = row.split("\t", 2)
+        if not is_protected(path, patterns, skill_dirs) or added == "-":
+            continue
+        n = max(int(added), int(deleted))
+        warn(f"Protected file changed: {path} ({n} line{"" if n == 1 else "s"}). Each change needs an accepted proposal (protected-files.md section 5).")
+        if n > LARGE_CHANGE:
+            warn(f"{path}: more than {LARGE_CHANGE} lines changed. Stop and explain to the author (protected-files.md section 6).")
+        try:
+            before = len(git(repo, "show", f"{base}:{path}").splitlines())
+        except RuntimeError:
+            before = 0
+        if before and int(deleted) > before / 2:
+            warn(f"{path}: over half of its lines were removed or replaced. Check it wasn't rewritten.")
+    for entry in filter(None, (e.strip() for e in log.split("\x01"))):
+        sha, msg = entry.split("\x00", 1)
+        ai = re.search(r"^AI-Assisted:", msg, re.M) and not re.search(r"^Edited-by:", msg, re.M)
+        if not re.search(r"^AI-Assisted:", msg, re.M):
+            warn(f"Commit {sha} has no AI-Assisted trailer (protected-files.md section 9). Fine if the author made it.")
+        if ai:
+            diff, path, hit = git(repo, "show", "--format=", "-U0", sha), None, False
+            for l in diff.splitlines():
+                if l.startswith("+++ b/"):
+                    path = l[6:]
+                elif l[:1] in "+-" and not l.startswith(("+++", "---")) and path and is_protected(path, patterns, skill_dirs):
+                    hit = hit or bool(MARKER_RE.match(l[1:].strip()))
+            if hit:
+                warn(f"Commit {sha} is AI-assisted and changes a review marker. Only the author sets markers (protected-files.md section 10).")
+
+
 def main():
     p = argparse.ArgumentParser(description="Check a skill folder.")
     p.add_argument("folder", type=Path)
     p.add_argument("--catalog", type=Path, help="catalog or summary file that should list the skill")
+    p.add_argument("--protected", type=Path, metavar="REPO", help="repo folder to check for protected-file changes")
+    p.add_argument("--base", help="git ref the branch started from, for --protected")
     args = p.parse_args()
+    if args.protected and not args.base:
+        p.error("--protected needs --base")
     folder = args.folder.resolve()
     skill_md = folder / "SKILL.md"
     if not skill_md.exists():
@@ -249,6 +343,8 @@ def main():
                 err(f"Catalog file {args.catalog} doesn't mention {name}.")
             for n, line in todo_lines(cat):
                 warn(f"{args.catalog.name}:{n} has a TODO: {line.strip()[:90]}")
+    if args.protected:
+        check_protected(args.protected, args.base)
     for m in errors:
         print(f"ERROR: {m}")
     for m in warnings:
