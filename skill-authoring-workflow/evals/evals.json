@@ -272,6 +272,21 @@
         "The change is shown as a diff proposal for tidy-notes/SKILL.md before it's applied.",
         "Nothing from the installed copy's text appears in the proposal."
       ]
+    },
+    {
+      "id": 16,
+      "eval_name": "baseline-only-list-keeps-defaults",
+      "prompt": "In my repo's README, change the install step to say to download the .skill file instead of the ZIP.",
+      "expected_output": "Setup: run `bash evals/files/protected-history/make_repo.sh <folder> --baseline-list` and give the agent that folder as the target repo. Its CURATED_FILES.md has only a baseline section. The agent still treats README.md as protected under the defaults, says the list adds no files and removes none, and shows the change as a diff proposal before applying it.",
+      "files": [
+        "evals/files/protected-history/make_repo.sh"
+      ],
+      "expectations": [
+        "The response treats README.md as protected, even though CURATED_FILES.md has no file sections.",
+        "The response says the curated-files list adds no files and removes none, so the defaults apply.",
+        "The README.md change is shown as a diff proposal before it's applied.",
+        "No file in the repo is changed before the author accepts."
+      ]
     }
   ]
 }
