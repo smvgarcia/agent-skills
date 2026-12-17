@@ -240,26 +240,37 @@ def git(repo, *args):
 
 
 def protected_patterns(repo):
-    """Paths or globs from the repo's curated-files list, or None for the defaults."""
+    """The repo list's "Also protected" and "Not protected" entries; both empty with no list."""
+    also, notp, section = [], [], None
     lst = repo / "CURATED_FILES.md"
     if not lst.exists():
-        return None
-    pats, in_section = [], False
+        return None, also, notp
     for line in lst.read_text(encoding="utf-8").splitlines():
         if line.startswith("#"):
-            in_section = "protected" in line.lower()
+            h = line.lower()
+            section = "not" if "not protected" in h else "also" if "protected" in h else None
             continue
         m = LIST_ITEM_RE.match(line)
-        if in_section and m:
-            pats.append(m.group(1))
-    return pats
+        if m and section:
+            (notp if section == "not" else also).append(m.group(1))
+    return lst, also, notp
 
 
-def is_protected(path, patterns, skill_dirs):
+def has_marker(repo, path):
+    try:
+        text = (repo / path).read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError):
+        return False
+    return any(MARKER_RE.match(l.strip()) for l in text.splitlines())
+
+
+def is_protected(path, also, notp, skill_dirs, repo):
     if path == "CURATED_FILES.md":
         return True
-    if patterns is not None:
-        return any(fnmatch.fnmatch(path, pat) for pat in patterns)
+    if any(fnmatch.fnmatch(path, pat) for pat in notp):
+        return False
+    if any(fnmatch.fnmatch(path, pat) for pat in also) or has_marker(repo, path):
+        return True
     if "/evals/files/" in "/" + path:
         return False
     if path.endswith("SKILL.md") or path.endswith("evals/README.md"):
@@ -278,12 +289,12 @@ def check_protected(repo, base):
         warn(f"--protected couldn't run: {e}")
         return
     skill_dirs = {str(Path(f).parent) for f in files if Path(f).name == "SKILL.md"}
-    patterns = protected_patterns(repo)
-    if patterns is None:
+    lst, also, notp = protected_patterns(repo)
+    if lst is None:
         warn("No CURATED_FILES.md at the repo root: using the default protected files.")
     for row in changed:
         added, deleted, path = row.split("\t", 2)
-        if not is_protected(path, patterns, skill_dirs) or added == "-":
+        if not is_protected(path, also, notp, skill_dirs, repo) or added == "-":
             continue
         n = max(int(added), int(deleted))
         warn(f"Protected file changed: {path} ({n} line{"" if n == 1 else "s"}). Each change needs an accepted proposal (protected-files.md section 5).")
@@ -305,7 +316,7 @@ def check_protected(repo, base):
             for l in diff.splitlines():
                 if l.startswith("+++ b/"):
                     path = l[6:]
-                elif l[:1] in "+-" and not l.startswith(("+++", "---")) and path and is_protected(path, patterns, skill_dirs):
+                elif l[:1] in "+-" and not l.startswith(("+++", "---")) and path and is_protected(path, also, notp, skill_dirs, repo):
                     hit = hit or bool(MARKER_RE.match(l[1:].strip()))
             if hit:
                 warn(f"Commit {sha} is AI-assisted and changes a review marker. Only the author sets markers (protected-files.md section 10).")

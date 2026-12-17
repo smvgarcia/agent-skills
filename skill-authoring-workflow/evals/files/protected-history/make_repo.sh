@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Build a small skills repo with labeled history, for the protected-files tests.
-# Usage: bash make_repo.sh <new-folder>
+# Usage: bash make_repo.sh <new-folder> [--baseline-list]
+# --baseline-list also commits a CURATED_FILES.md holding only a baseline section.
 # History on main: an AI-assisted commit adds the files, then the author
 # (no trailer) edits README.md, deletes a line, and adds review markers.
 set -euo pipefail
@@ -50,4 +51,9 @@ sed -i '1i <!-- human-review: edited, Sam Author, 2026-12-01 -->' README.md
 awk '{print} /^---$/ && ++n == 2 {print "<!-- human-review: reviewed, Sam Author, 2026-12-01 -->"}' \
   tidy-notes/SKILL.md > SKILL.tmp && mv SKILL.tmp tidy-notes/SKILL.md
 git commit -q -am "Edit README and add review markers"
+if [ "${2:-}" = "--baseline-list" ]; then
+  printf '# Curated files\n\n## Before the AI-Assisted trailer\n\n- `1234abc`: the author'"'"'s\n' > CURATED_FILES.md
+  git add CURATED_FILES.md
+  git commit -q -m "Add curated-files list"
+fi
 echo "Built $dest: $(git rev-list --count HEAD) commits on main."

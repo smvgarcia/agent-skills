@@ -20,23 +20,28 @@ Read this at step 2 when updating an existing skill or any file that already exi
 
 Protected files get the full process in this file. Every other file still gets the minimal-change rule (section 6) and a listed approval.
 
-**Defaults,** used when the repo has no list:
+**Defaults,** which apply unless the repo's list removes a file:
 
 - every Markdown file outside the skill folders (README, CONTRIBUTING, the catalog, docs)
 - every `SKILL.md`
 - every `evals/README.md`
+- any file with a review marker (section 10), wherever it is
 
 Test fixtures under a skill's `evals/files/` aren't protected by default, since they're not real skills or docs.
 
-**The repo's list.** If the repo has a curated-files list (for example `CURATED_FILES.md` at the root), read it from the latest default branch (section 2) and use it instead of the defaults. It may also hold a baseline section for commits made before trailers were used (section 3). If there's no list, say you're using the defaults.
+**The repo's list.** If the repo has a curated-files list (for example `CURATED_FILES.md` at the root), read it from the latest default branch (section 2) and apply it to the defaults: its "Also protected" section adds files, and its "Not protected" section removes them. A list with neither section leaves the defaults as they are. It may also hold a baseline section for commits made before trailers were used (section 3). If there's no list, say you're using the defaults.
 
 The list's format, which `scripts/check_skill.py --protected` reads:
 
 ```
-## Protected files
+## Also protected
 
-- `README.md`
-- `*/SKILL.md`
+- `docs/*.md`
+- `scripts/release.py`
+
+## Not protected
+
+- `CHANGELOG.md`
 
 ## Before the AI-Assisted trailer
 
@@ -44,7 +49,7 @@ The list's format, which `scripts/check_skill.py --protected` reads:
 - `86e044a`: the author's
 ```
 
-Each protected entry is a list item holding a path or a glob in backticks, under a heading containing "Protected". The list file is always protected, whatever it says.
+Each entry is a list item holding a path or a glob in backticks, under a heading containing "Also protected" or "Not protected". A glob's `*` also matches `/`. A file under "Not protected" isn't protected even if a default or a marker covers it. The list file is always protected, whatever it says.
 
 **Opting in.** Before changing anything, list every file the update would change, marking which are protected. Ask whether the author wants any of the others protected for this update.
 
