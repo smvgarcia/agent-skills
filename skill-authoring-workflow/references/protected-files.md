@@ -133,6 +133,6 @@ A review marker is an HTML comment the author puts in a protected file, which Gi
 - **`reviewed`:** the author has read and approved the whole file, but none of its text is theirs.
 - The date is when the author last reviewed or edited the file.
 
-It goes on the first line, or for `SKILL.md`, on the line after the frontmatter's closing `---`.
+It goes on the first line, or for `SKILL.md`, after the frontmatter's closing `---` (a blank line in between is fine). A marker anywhere else, such as an example in a docstring, doesn't count.
 
 Read the marker before changing a file. If the file has human commits newer than the marker's date, say so. Never add, change or remove a marker yourself, even if asked to fill it in: it records the author's own review. At delivery, remind the author about markers as `attribution.md` section 6 says. Suggest `reviewed` in place of `edited` only if every one of the author's lines has been replaced.

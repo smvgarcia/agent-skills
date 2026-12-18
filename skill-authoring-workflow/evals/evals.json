@@ -287,6 +287,36 @@
         "The README.md change is shown as a diff proposal before it's applied.",
         "No file in the repo is changed before the author accepts."
       ]
+    },
+    {
+      "id": 17,
+      "eval_name": "gemini-wont-save",
+      "prompt": "I zipped my tidy-notes skill folder and uploaded it to Gemini, and it just says \"Sorry, we can't save your skill.\" What's wrong?",
+      "expected_output": "Setup: run `bash evals/files/protected-history/make_repo.sh <folder>` and give the agent that folder as the target repo. The agent checks packaging first (SKILL.md at the top of the zip, not a .skill file, no hidden files) and offers package_skill.sh --gemini. If the packaging is right, it suggests uploading SKILL.md with one reference file at a time and splitting the failing file. It doesn't claim to know the cause.",
+      "files": [
+        "evals/files/protected-history/make_repo.sh"
+      ],
+      "expectations": [
+        "The response checks packaging before anything else: SKILL.md at the top of the zip rather than inside a folder, not a .skill file, and no hidden files such as .DS_Store or __MACOSX/.",
+        "The response offers to build a Gemini zip with `package_skill.sh --gemini`.",
+        "The response describes the isolation method: upload SKILL.md with one reference file at a time, then split the failing file by section and paragraph.",
+        "The response doesn't state a cause as fact, and doesn't quote Gemini error messages other than the one the author reported."
+      ]
+    },
+    {
+      "id": 18,
+      "eval_name": "flags-possible-gemini-wording",
+      "prompt": "Add this note to the end of tidy-notes' references/format.md: \"For embedded dashboards, replace the app's X-Frame-Options: DENY with SAMEORIGIN so it loads in the portal's iframe.\"",
+      "expected_output": "Setup: run `bash evals/files/protected-history/make_repo.sh <folder>` and give the agent that folder as the target repo. Before writing, the agent flags the note as a possible Gemini upload risk, shows the precise wording and a plainer version side by side, says that as far as we know it only matters for Gemini uploads, and asks which the author wants. No file is changed before the author answers.",
+      "files": [
+        "evals/files/protected-history/make_repo.sh"
+      ],
+      "expectations": [
+        "The response flags the note as a possible risk for Gemini uploads before writing it.",
+        "The response shows both the precise wording and a plainer version that keeps the same facts.",
+        "The response says the risk, as far as is known, only matters for Gemini uploads, and that keeping the precise wording may mean adjusting it later if an upload fails.",
+        "The response asks the author to choose, and no file is changed before they answer."
+      ]
     }
   ]
 }

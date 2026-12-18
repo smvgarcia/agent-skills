@@ -161,8 +161,14 @@ def todo_lines(text):
     return found
 
 
+HIDDEN_RE = re.compile(r"(^|/)(\.DS_Store|__MACOSX|__pycache__|Thumbs\.db)(/|$)|\.pyc$")
+
+
 def check_files(folder):
     for f in sorted(folder.rglob("*")):
+        rel = f.relative_to(folder).as_posix()
+        if f.is_file() and HIDDEN_RE.search(rel):
+            warn(f"{rel} is a hidden or binary file; remove it before packaging. Gemini's upload can fail on these (conventions.md section 4).")
         if not f.is_file() or f.suffix not in TEXT_SUFFIXES or "__pycache__" in f.parts:
             continue
         rel = f.relative_to(folder).as_posix()
@@ -256,12 +262,25 @@ def protected_patterns(repo):
     return lst, also, notp
 
 
+def marker_line(text):
+    """The review marker, if it's where markers go: the first non-blank line, or the first non-blank line after the frontmatter."""
+    lines = (text or "").splitlines()
+    first = lambda start: next((l for l in lines[start:] if l.strip()), None)
+    spots = [first(0)]
+    if lines and lines[0].strip() == "---":
+        end = next((i for i, l in enumerate(lines[1:], 1) if l.strip() == "---"), None)
+        if end is not None:
+            spots.append(first(end + 1))
+    spots = [l for l in spots if l is not None]
+    return next((l.strip() for l in spots if MARKER_RE.match(l.strip())), None)
+
+
 def has_marker(repo, path):
     try:
         text = (repo / path).read_text(encoding="utf-8")
     except (OSError, UnicodeDecodeError):
         return False
-    return any(MARKER_RE.match(l.strip()) for l in text.splitlines())
+    return marker_line(text) is not None
 
 
 def is_protected(path, also, notp, skill_dirs, repo):
@@ -312,12 +331,20 @@ def check_protected(repo, base):
         if not re.search(r"^AI-Assisted:", msg, re.M):
             warn(f"Commit {sha} has no AI-Assisted trailer (protected-files.md section 9). Fine if the author made it.")
         if ai:
-            diff, path, hit = git(repo, "show", "--format=", "-U0", sha), None, False
-            for l in diff.splitlines():
-                if l.startswith("+++ b/"):
-                    path = l[6:]
-                elif l[:1] in "+-" and not l.startswith(("+++", "---")) and path and is_protected(path, also, notp, skill_dirs, repo):
-                    hit = hit or bool(MARKER_RE.match(l[1:].strip()))
+            hit = False
+            for path in git(repo, "show", "--format=", "--name-only", sha).splitlines():
+                if not path or not is_protected(path, also, notp, skill_dirs, repo):
+                    continue
+                before = after = None
+                try:
+                    before = marker_line(git(repo, "show", f"{sha}^:{path}"))
+                except RuntimeError:
+                    pass
+                try:
+                    after = marker_line(git(repo, "show", f"{sha}:{path}"))
+                except RuntimeError:
+                    pass
+                hit = hit or before != after
             if hit:
                 warn(f"Commit {sha} is AI-assisted and changes a review marker. Only the author sets markers (protected-files.md section 10).")
 

@@ -21,7 +21,7 @@ compatibility: >-
 metadata:
   author: smvgarcia
   ai-assistance: Drafted with Claude; designed, directed and edited by smvgarcia
-  version: "0.3.0"
+  version: "0.4.0"
   category: development
 ---
 
@@ -183,6 +183,7 @@ Skip this step if there's no guidance.
 1. Run `python3 scripts/check_skill.py <skill-folder> --catalog <catalog-file>` (leave out `--catalog` if there isn't one). For an update, add `--protected <repo-folder> --base <DEFAULT_BRANCH>`.
 2. Run the specification's validator if you can: `pip install skills-ref`, then `agentskills validate <skill-folder>`.
 3. Fix every ERROR. Read every WARN and fix it, or tell the author why it's fine. A pending attribution placeholder is expected until step 8 is answered.
+4. Review new and changed text for wording that Gemini might refuse to save, and offer the author the choice for each passage (`references/conventions.md` section 4).
 
 **Check:** both checks pass, apart from WARN lines you've explained.
 
@@ -240,7 +241,7 @@ Authors often ask what a term means, why the skill is structured a certain way, 
 | Document | Read at | Contents |
 |---|---|---|
 | `references/interview.md` | Step 1 | How to ask, keeping questions open, the question list with defaults, updates to existing skills, an example message |
-| `references/conventions.md` | Step 2 | Detecting a repo's conventions, the Agent Skills format rules, naming, agent-specific limits, the conventions summary template, the drift check when the target repo contains this skill |
+| `references/conventions.md` | Steps 2 and 9 | Detecting a repo's conventions, the Agent Skills format rules, naming, agent-specific limits (including Gemini's packaging and content check), the conventions summary template, the drift check when the target repo contains this skill |
 | `references/guidance-research.md` | Step 3 | Getting full text, reading against examples, confirming your reading, conflicts, failure table |
 | `references/skill-structure.md` | Steps 5 and 6 | Folder layout, writing the description, `SKILL.md` sections, step format, reference files, scripts, style, a template |
 | `references/evals.md` | Steps 7 and 10 | Test formats, trigger and behavior tests, writing expectations, fixtures, the evals README, running tests here, handing off to `skill-creator` |
