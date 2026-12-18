@@ -1,0 +1,71 @@
+# Reminds the reviewer to update review markers on protected files.
+#
+# A review marker is a hidden line the person puts in a file they've reviewed
+# or edited, for example <!-- human-review: edited, smvgarcia, 2026-12-16 -->.
+# Protected files are listed in CONTRIBUTING.md and, for this repo,
+# CURATED_FILES.md.
+#
+# On every pull request, .github/scripts/review_marker_reminder.py lists each
+# protected file the pull request changes whose marker is missing or didn't
+# change. If there is any, this posts one comment on the pull request, and
+# updates that same comment on later pushes instead of adding new ones. It's a
+# reminder only: it never fails the pull request, and the person decides
+# whether a marker needs changing. Pull requests from forks can't post
+# comments, so the reminder also goes in the run's summary.
+#
+# Run the same check locally:
+#   python3 .github/scripts/review_marker_reminder.py origin/main HEAD
+
+name: Review marker reminder
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: write  # needed to post the reminder comment
+
+jobs:
+  remind:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          fetch-depth: 0  # the script compares the pull request with its base
+
+      - name: Find protected files whose marker didn't change
+        id: check
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -uo pipefail
+          python3 .github/scripts/review_marker_reminder.py "$BASE" "$HEAD" > reminder.md
+          if [ -s reminder.md ]; then
+            cat reminder.md >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "Every protected file this pull request changes has an updated review marker." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Post or update the reminder comment
+        continue-on-error: true  # forks can't comment; the summary still has it
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -uo pipefail
+          tag='<!-- review-marker-reminder -->'
+          existing=$(gh api "repos/$REPO/issues/$PR/comments" --paginate \
+            --jq ".[] | select(.body | startswith(\"$tag\")) | .id" | head -n 1)
+          if [ -s reminder.md ]; then
+            if [ -n "$existing" ]; then
+              gh api -X PATCH "repos/$REPO/issues/comments/$existing" -F body=@reminder.md > /dev/null
+            else
+              gh api -X POST "repos/$REPO/issues/$PR/comments" -F body=@reminder.md > /dev/null
+            fi
+          elif [ -n "$existing" ]; then
+            printf '%s\n%s\n' "$tag" "**Review markers.** All set: every protected file this pull request changes has an updated marker." > done.md
+            gh api -X PATCH "repos/$REPO/issues/comments/$existing" -F body=@done.md > /dev/null
+          fi
