@@ -42,7 +42,7 @@ A `.skill` file is a ZIP of the skill folder (the folder itself, not just its co
 
 Run `bash scripts/package_skill.sh <skill-folder> <output-folder>`. It does this, and prints the file list so you can check it.
 
-**For Gemini,** add `--gemini`. It builds `<skill-name>-gemini.zip` with `SKILL.md` at the top of the zip instead of inside a folder, leaves out `evals/` and hidden files, and warns about Gemini's size and file limits and about scripts that Gemini in Chrome won't accept (`conventions.md` section 4). Offer it when the author mentions Gemini; don't build it by default.
+**For Gemini,** the `.skill` file has uploaded fine in testing, though Google's help says it shouldn't (`conventions.md` section 4). If a Gemini upload fails, add `--gemini`: it builds `<skill-name>-gemini.zip` with `SKILL.md` at the top of the zip instead of inside a folder, leaves out `evals/` and hidden files, and warns about Gemini's size and file limits and about scripts that Gemini in Chrome won't accept. Offer it when the author mentions a failed Gemini upload; don't build it by default.
 
 ## 5. Instructions for the author
 

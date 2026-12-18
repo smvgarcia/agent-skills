@@ -4,11 +4,12 @@
 # release workflows in many skill repos. Reads the skill folder; writes only
 # <output-folder>/<skill-name>.skill. Needs bash and zip.
 #
-# With --gemini, builds <output-folder>/<skill-name>-gemini.zip instead, for
-# Gemini (gemini.google.com): SKILL.md at the top of the zip rather than inside
-# a folder, with evals/ and hidden files (.DS_Store, __MACOSX/, __pycache__/,
-# .pyc) left out. Warns about Gemini's limits (100 files, 100 MB in total, a
-# 10 MB SKILL.md) and about scripts, which Gemini in Chrome doesn't accept.
+# With --gemini, builds <output-folder>/<skill-name>-gemini.zip instead, to try
+# when a Gemini (gemini.google.com) upload fails: SKILL.md at the top of the
+# zip rather than inside a folder, as Google's help asks for, with evals/ and
+# hidden files (.DS_Store, __MACOSX/, __pycache__/, .pyc) left out. Warns about
+# Gemini's limits (100 files, 100 MB in total, a 10 MB SKILL.md) and about
+# scripts, which Gemini in Chrome doesn't accept.
 #
 # Usage: bash package_skill.sh [--gemini] <skill-folder> [output-folder]
 #   output-folder defaults to the current folder.

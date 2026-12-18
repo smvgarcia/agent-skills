@@ -21,7 +21,7 @@ compatibility: >-
 metadata:
   author: smvgarcia
   ai-assistance: Drafted with Claude; designed, directed and edited by smvgarcia
-  version: "0.4.0"
+  version: "0.4.1"
   category: development
 ---
 

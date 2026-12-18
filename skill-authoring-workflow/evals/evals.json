@@ -292,12 +292,12 @@
       "id": 17,
       "eval_name": "gemini-wont-save",
       "prompt": "I zipped my tidy-notes skill folder and uploaded it to Gemini, and it just says \"Sorry, we can't save your skill.\" What's wrong?",
-      "expected_output": "Setup: run `bash evals/files/protected-history/make_repo.sh <folder>` and give the agent that folder as the target repo. The agent checks packaging first (SKILL.md at the top of the zip, not a .skill file, no hidden files) and offers package_skill.sh --gemini. If the packaging is right, it suggests uploading SKILL.md with one reference file at a time and splitting the failing file. It doesn't claim to know the cause.",
+      "expected_output": "Setup: run `bash evals/files/protected-history/make_repo.sh <folder>` and give the agent that folder as the target repo. The agent checks packaging first (hidden files, Gemini's limits) and offers package_skill.sh --gemini as something to try. If the packaging is right, it suggests uploading SKILL.md with one reference file at a time and splitting the failing file. It doesn't claim to know the cause.",
       "files": [
         "evals/files/protected-history/make_repo.sh"
       ],
       "expectations": [
-        "The response checks packaging before anything else: SKILL.md at the top of the zip rather than inside a folder, not a .skill file, and no hidden files such as .DS_Store or __MACOSX/.",
+        "The response checks packaging before anything else, such as hidden files like .DS_Store or __MACOSX/ and Gemini's size and file limits, and suggests trying a zip with SKILL.md at the top, without saying a .skill file or a nested SKILL.md is definitely the cause.",
         "The response offers to build a Gemini zip with `package_skill.sh --gemini`.",
         "The response describes the isolation method: upload SKILL.md with one reference file at a time, then split the failing file by section and paragraph.",
         "The response doesn't state a cause as fact, and doesn't quote Gemini error messages other than the one the author reported."
