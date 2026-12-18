@@ -64,6 +64,29 @@ Some apps add rules on top of the format. The ones known to matter:
 - **Claude apps:** `name` and `description` can't contain XML tags, and `name` can't contain "anthropic" or "claude". Write the `description` in the third person ("Reviews a repository…", not "I can review…").
 - **All agents:** an agent decides to load a skill from its `name` and `description` alone. Put what the skill does, when to use it, and the words users actually say in the description.
 - Don't rely on one agent's tools by name (for example a specific file-presenting tool). Describe the action ("present the file to the user") so the skill works elsewhere.
+- **Gemini (gemini.google.com):** upload a `.zip` or a folder with `SKILL.md` at the top, not inside a folder; Gemini doesn't accept `.skill` files. Leave out hidden and binary files (`.DS_Store`, `__MACOSX/`, `__pycache__/`, `.pyc`). An upload fails over 100 MB, with a `SKILL.md` over 10 MB, or with more than 100 files. Scripts that need the internet are blocked when the skill runs. `package_skill.sh --gemini` builds a matching zip (`delivery.md` section 4). Sources: [Create and manage skills](https://support.google.com/gemini/answer/17094296), [Transfer skills from other platforms](https://support.google.com/gemini/answer/18977944).
+- **Gemini in Chrome:** instructions and reference files only. A skill with script files such as `.py` or `.js` can't be uploaded, and fields such as `license` are removed on import. Source: [Build and import agent skills in Gemini in Chrome](https://developer.chrome.com/blog/skills-in-gemini-in-chrome).
+
+### Gemini's content check
+
+As far as we know, this only affects Gemini. In upload tests on 2026-12-17, Gemini refused to save a skill because of the wording of one passage, with the error "Sorry, we can't save your skill." The error named no file and no cause. Google's pages don't describe this check; everything here comes from that one round of tests.
+
+What we saw:
+
+- **Rejected:** a passage naming a security header and the value it was changed to so a page could be shown in another site's frame, and saying a fix stopped redirects the browser blocks as mixed content. The same facts in plain words ("changes the framing header so the page can be shown inside the portal's own pages") saved. We didn't find out which of the two sentences was the trigger.
+- **Saved:** a section about reflected CORS origins, and cookies being stripped to get past CSRF checks; a configuration that turns authentication off; `curl` commands with a bearer token. So the check doesn't reject every mention of security. It seems to react to text that reads like instructions for getting around a browser protection, but that's a guess from one case.
+
+**Review the wording.** While drafting, and again at step 9, read new and changed text for passages that read like instructions for weakening or getting around a browser or security control (framing or content-security headers, mixed content, switching a check off). Don't reopen unchanged text unless the author asks for a whole-skill review. If nothing looks risky, say nothing. For each passage that does, show both versions and let the author choose:
+
+> **Possible Gemini upload risk, `references/workspaces.md`:**
+> - **Precise:** "replaces the app's `X-Frame-Options: DENY` with `SAMEORIGIN` so it loads in the portal's iframe"
+> - **Plainer:** "changes the app's framing header so it can be shown inside the portal's own pages"
+>
+> The precise version is better for people using the skill, since it has the exact terms they'll search for. But wording like this has triggered Gemini's content check once before, which gives only a general error ("Sorry, we can't save your skill"). As far as we know, this only matters if you'll upload the skill to Gemini. Would you rather keep the precise wording and risk coming back to adjust it if an upload fails, or use the plainer wording now?
+
+If the author says the skill won't go to Gemini, stop flagging for the rest of the conversation. If they keep the precise wording and an upload then saves, add the case to "Saved" above, so the same kind of passage isn't flagged again; if it fails, add it to "Rejected".
+
+**When an upload fails** with "Sorry, we can't save your skill": first check the packaging against the Gemini entry above. If that's right, upload `SKILL.md` with one reference file at a time, then split the failing file by section, then by paragraph. Don't guess the cause before that.
 
 ## 5. When the repo's conventions and the format disagree
 

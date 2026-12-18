@@ -42,9 +42,11 @@ A `.skill` file is a ZIP of the skill folder (the folder itself, not just its co
 
 Run `bash scripts/package_skill.sh <skill-folder> <output-folder>`. It does this, and prints the file list so you can check it.
 
+**For Gemini,** add `--gemini`. It builds `<skill-name>-gemini.zip` with `SKILL.md` at the top of the zip instead of inside a folder, leaves out `evals/` and hidden files, and warns about Gemini's size and file limits and about scripts that Gemini in Chrome won't accept (`conventions.md` section 4). Offer it when the author mentions Gemini; don't build it by default.
+
 ## 5. Instructions for the author
 
-Give the steps with the real branch name and file names, assuming the patch is in the folder above their clone:
+Put these under a **To apply it** heading next to each patch, every time, including small follow-up patches. Give the steps with the real branch name and file names, assuming the patch is in the folder above their clone:
 
 ```
 git checkout <DEFAULT_BRANCH> && git pull
@@ -53,7 +55,7 @@ git am ../add-<skill-name>.patch
 git push -u origin add-<skill-name>
 ```
 
-Then: "Open a pull request on GitHub, and merge it when you're happy."
+Then: "Open a pull request on GitHub, and merge it when you're happy." And: "If `git am` stops with a conflict, run `git am --abort` and tell me; I'll rebuild the patch on the latest default branch."
 
 Add, as needed:
 

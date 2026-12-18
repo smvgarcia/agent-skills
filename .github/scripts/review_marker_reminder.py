@@ -6,6 +6,9 @@ edited, for example:
 
     <!-- human-review: edited, <name>, YYYY-MM-DD -->
 
+It goes on the first line, or in a SKILL.md, just after the frontmatter (blank
+lines in between are fine). A marker anywhere else doesn't count.
+
 Protected files are Markdown files outside the skill folders, every SKILL.md,
 every evals/README.md, and any file with a review marker, plus or minus what a
 root CURATED_FILES.md lists ("Also protected" and "Not protected" sections).
@@ -41,10 +44,21 @@ def git(*args):
 
 
 def markers(ref, path):
+    """The file's review marker, in a list, if it's where markers go: the
+    first non-blank line, or the first non-blank line after the frontmatter.
+    A marker anywhere else, such as an example in a docstring, doesn't count."""
     text = git("show", f"{ref}:{path}")
     if text is None:
         return None
-    return [l.strip() for l in text.splitlines() if MARKER_RE.match(l.strip())]
+    lines = text.splitlines()
+    first = lambda start: next((l for l in lines[start:] if l.strip()), None)
+    spots = [first(0)]
+    if lines and lines[0].strip() == "---":
+        end = next((i for i, l in enumerate(lines[1:], 1) if l.strip() == "---"), None)
+        if end is not None:
+            spots.append(first(end + 1))
+    spots = [l for l in spots if l is not None]
+    return [l.strip() for l in spots if MARKER_RE.match(l.strip())][:1]
 
 
 def read_list(head):
