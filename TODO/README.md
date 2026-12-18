@@ -8,5 +8,5 @@ Some tasks connect to work in [uc-cdis/gen3-agent-skills](https://github.com/uc-
 
 Neither depends on the other, or on anything else; do them in either order.
 
-- **[skill-authoring-workflow's next release](skill-authoring-workflow-next-release.md):** suggest a `compatibility` line for skills with scripts, stop counting merge commits as hand edits, and fix the "Updated:" mismatch in `CONTRIBUTING.md`. It can include the result of gen3-agent-skills' Gemini in Chrome test, if that's ready, but shouldn't wait for it.
+- **[skill-authoring-workflow's next release](skill-authoring-workflow-next-release.md):** suggest a `compatibility` line for skills with scripts, stop counting merge commits as hand edits, and fix the "Updated:" mismatch in `CONTRIBUTING.md`. It can include the results of gen3-agent-skills' Gemini upload tests, if they're ready, but shouldn't wait for them.
 - **[Reword the attribution lines](attribution-wording.md)** in this repo. The other half is in gen3-agent-skills' `TODO/`.

@@ -13,7 +13,7 @@ Three small improvements to skill-authoring-workflow, found while using it, as o
 ## Depends on
 
 - Nothing has to be done first.
-- **Optional input:** the result of [`TODO/gemini-in-chrome-test.md` in uc-cdis/gen3-agent-skills](https://github.com/uc-cdis/gen3-agent-skills/blob/main/TODO/gemini-in-chrome-test.md). If it's ready, add it to the record in `conventions.md` section 4. Don't wait for it.
+- **Optional input:** the results of [`TODO/gemini-upload-tests.md` in uc-cdis/gen3-agent-skills](https://github.com/uc-cdis/gen3-agent-skills/blob/main/TODO/gemini-upload-tests.md). If any are ready, add them to the record in `conventions.md` section 4. Don't wait for them.
 
 ## Where the changes probably go
 
